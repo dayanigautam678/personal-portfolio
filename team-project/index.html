@@ -1,135 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>StayEase | Hotel Booking</title>
-
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-
-    
     <script src="script.js" defer></script>
-
 </head>
-
 <body>
-
-    
-
     <header class="header">
-
         <nav class="navbar container">
-
-            
-
             <a class="logo" href="#home">
-
                 Stay<span>Ease.</span>
-
             </a>
-
-
-            
-
             <button
                 class="menu-toggle"
                 id="menuToggle"
                 aria-label="Open navigation"
                 aria-expanded="false">
-
                 ☰
-
             </button>
-
-
-            
-
             <div class="nav-links" id="navLinks">
-
                 <a href="#home">Home</a>
-
                 <a href="#hotels">Hotels</a>
-
                 <a href="#booking">Booking</a>
-
                 <a href="#calculator">Calculator</a>
-
                 <a href="#about">About</a>
-
                 <a href="#contact">Contact</a>
-
                 <a class="nav-account" href="#account">
-
                     Login / Register
-
                 </a>
-
             </div>
-
         </nav>
-
     </header>
-
-
-
-    
-
     <main>
-
         <section class="hero" id="home">
-
-            
-
             <div class="hero-overlay"></div>
-
-
-            
-
             <div class="container hero-content">
-
                 <p class="eyebrow">
-
                     WELCOME TO STAYEASE
-
                 </p>
-
-
                 <h1>
-
                     Find your perfect<br>
-
                     <span>place to stay.</span>
-
                 </h1>
-
-
                 <p class="hero-description">
-
                     Discover beautiful hotels, comfortable rooms
                     and memorable experiences.
-
                 </p>
-
-
-                
-
                 <a class="btn btn-gold" href="#hotels">
-
                     Explore Hotels
-
                     <span>→</span>
-
                 </a>
-
             </div>
-
         </section>
-
-
         <section class="section soft" id="hotels">
             <div class="container">
                 <div class="section-title">
@@ -145,78 +72,100 @@
                         <option value="high">Price: High to Low</option>
                     </select>
                 </div>
-                <p id="hotelMessage" class="hotel-message" aria-live="polite">5 hotels found.</p>
-                <div class="hotel-grid" id="hotelGrid">
-                    <div class="hotel-card" data-id="azure" data-name="Azure Bay Resort" data-city="Goa" data-price="6500">
-                        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800" alt="Azure Bay Resort">
-                        <div class="hotel-info">
-                            <div class="hotel-meta"><span>GOA, INDIA</span><b>★ 4.9</b></div>
-                            <h3>Azure Bay Resort</h3>
-                            <p>A relaxing coastal resort with ocean views, a swimming pool and spa facilities.</p>
-                            <div class="hotel-price">₹6,500 <small>/ night</small></div>
-                            <button class="hotel-btn hotel-btn-dark details-btn" type="button">View Details</button>
-                            <button class="hotel-btn hotel-btn-gold book-btn" type="button">Book Now →</button>
-                        </div>
-                    </div>
-                    <div class="hotel-card" data-id="royal" data-name="The Royal Courtyard" data-city="Jaipur" data-price="8200">
-                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800" alt="The Royal Courtyard">
-                        <div class="hotel-info">
-                            <div class="hotel-meta"><span>JAIPUR, INDIA</span><b>★ 4.8</b></div>
-                            <h3>The Royal Courtyard</h3>
-                            <p>A heritage-inspired stay with elegant rooms, dining and a peaceful garden.</p>
-                            <div class="hotel-price">₹8,200 <small>/ night</small></div>
-                            <button class="hotel-btn hotel-btn-dark details-btn" type="button">View Details</button>
-                            <button class="hotel-btn hotel-btn-gold book-btn" type="button">Book Now →</button>
-                        </div>
-                    </div>
-                    <div class="hotel-card" data-id="serenity" data-name="Serenity Palm Retreat" data-city="Kerala" data-price="5400">
-                        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800" alt="Serenity Palm Retreat">
-                        <div class="hotel-info">
-                            <div class="hotel-meta"><span>KERALA, INDIA</span><b>★ 4.7</b></div>
-                            <h3>Serenity Palm Retreat</h3>
-                            <p>A peaceful nature retreat with beautiful views, balconies and dining.</p>
-                            <div class="hotel-price">₹5,400 <small>/ night</small></div>
-                            <button class="hotel-btn hotel-btn-dark details-btn" type="button">View Details</button>
-                            <button class="hotel-btn hotel-btn-gold book-btn" type="button">Book Now →</button>
-                        </div>
-                    </div>
-                    <div class="hotel-card" data-id="himalayan" data-name="Himalayan Grand Resort" data-city="Manali" data-price="7200">
-                        <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=800" alt="Himalayan Grand Resort">
-                        <div class="hotel-info">
-                            <div class="hotel-meta"><span>MANALI, INDIA</span><b>★ 4.8</b></div>
-                            <h3>Himalayan Grand Resort</h3>
-                            <p>A beautiful mountain resort with scenic valley views, comfortable rooms and peaceful surroundings.</p>
-                            <div class="hotel-price">₹7,200 <small>/ night</small></div>
-                            <button class="hotel-btn hotel-btn-dark details-btn" type="button">View Details</button>
-                            <button class="hotel-btn hotel-btn-gold book-btn" type="button">Book Now →</button>
-                        </div>
-                    </div>
-                    <div class="hotel-card" data-id="mumbai" data-name="The Mumbai Skyline" data-city="Mumbai" data-price="9500">
-                        <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=800" alt="The Mumbai Skyline">
-                        <div class="hotel-info">
-                            <div class="hotel-meta"><span>MUMBAI, INDIA</span><b>★ 4.9</b></div>
-                            <h3>The Mumbai Skyline</h3>
-                            <p>A luxury city hotel featuring elegant rooms, modern facilities and stunning city views.</p>
-                            <div class="hotel-price">₹9,500 <small>/ night</small></div>
-                            <button class="hotel-btn hotel-btn-dark details-btn" type="button">View Details</button>
-                            <button class="hotel-btn hotel-btn-gold book-btn" type="button">Book Now →</button>
-                        </div>
-                    </div>
-                </div>
+                <p id="hotelMessage" class="hotel-message" aria-live="polite">8 hotels found.</p>
+                <div class="hotel-grid" id="hotelGrid"></div>
                 <div id="noResults" class="hotel-no-results" hidden>No hotels found. Try another hotel name or city.</div>
             </div>
         </section>
-        <div class="hotel-modal" id="hotelModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-            <div class="hotel-modal-content">
-                <button class="hotel-close-btn" id="closeModal" type="button" aria-label="Close">&times;</button>
-                <h2 id="modalTitle">Hotel Name</h2>
-                <p id="modalCity"></p>
-                <p id="modalDescription"></p>
-                <h3 id="modalPrice"></h3>
+        <section class="details-page" id="hotelDetails">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="#home">Home</a>
+                    <span>/</span>
+                    <a href="#hotels">Hotels</a>
+                    <span>/</span>
+                    <span>Hotel Details</span>
+                </div>
+                <section class="hotel-heading">
+                    <div>
+                        <span class="tag">PREMIUM STAY</span>
+                        <h1 id="hotelName"></h1>
+                        <p class="location" id="hotelLocation"></p>
+                        <div class="rating">
+                            <span class="star">★</span>
+                            <strong id="hotelRating"></strong>
+                            <span>Excellent Rating</span>
+                        </div>
+                    </div>
+                    <div class="heading-price">
+                        <span>Starting from</span>
+                        <h2 id="startingPrice"></h2>
+                        <small>per night</small>
+                    </div>
+                </section>
+                <section class="gallery" id="gallery">
+                    <div class="main-image">
+                        <img id="mainImage" alt="Hotel main view">
+                    </div>
+                    <div class="side-images">
+                        <img id="sideImage1" alt="Hotel bedroom">
+                        <img id="sideImage2" alt="Hotel swimming pool">
+                        <img id="sideImage3" alt="Hotel room">
+                    </div>
+                </section>
+                <section class="details-layout">
+                    <div class="hotel-content">
+                        <section class="content-card">
+                            <h2>About This Hotel</h2>
+                            <p id="hotelDescription"></p>
+                        </section>
+                        <section class="content-card" id="facilitiesCard">
+                            <h2>Hotel Facilities</h2>
+                            <div class="facilities" id="facilities"></div>
+                        </section>
+                        <section class="content-card" id="roomsCard">
+                            <h2>Choose Your Room</h2>
+                            <p class="section-subtitle">Select a room that suits your comfort and budget.</p>
+                            <div id="roomContainer" class="room-container"></div>
+                        </section>
+                    </div>
+                    <aside class="booking-sidebar">
+                        <div class="booking-card">
+                            <span class="availability">● Available for booking</span>
+                            <h2>Plan Your Stay</h2>
+                            <p>Choose your preferred room and continue to calculate your booking price.</p>
+                            <div class="selected-room" id="selectedRoomBlock">
+                                <span>Selected Room</span>
+                                <strong id="selectedRoomName"></strong>
+                            </div>
+                            <div class="price-display">
+                                <span>Price per night</span>
+                                <h2 id="selectedRoomPrice"></h2>
+                            </div>
+                            <button id="bookNowBtn" class="book-btn" type="button">Book Now →</button>
+                            <p class="secure-text">✓ Comfortable stay · Easy booking</p>
+                        </div>
+                    </aside>
+                </section>
+                <section class="content-card information">
+                    <h2>Important Information</h2>
+                    <div class="info-grid">
+                        <div>
+                            <h3>Check-in</h3>
+                            <p>From 2:00 PM</p>
+                        </div>
+                        <div>
+                            <h3>Check-out</h3>
+                            <p>Until 12:00 PM</p>
+                        </div>
+                        <div>
+                            <h3>Cancellation</h3>
+                            <p>Subject to room policy</p>
+                        </div>
+                    </div>
+                </section>
             </div>
-        </div>
-
-        
+        </section>
         <section class="section soft" id="about">
             <div class="container">
                 <div class="section-title">
@@ -224,7 +173,6 @@
                     <h2>About <span>StayEase</span></h2>
                     <p>Making every journey comfortable and memorable.</p>
                 </div>
-
                 <div class="about-content">
                     <div class="about-text">
                         <h3>Your Comfort, Our Priority</h3>
@@ -232,7 +180,6 @@
                         <p>Our platform helps users explore different hotels, compare prices, check hotel details and estimate their booking expenses.</p>
                         <p>We aim to provide a simple and user-friendly experience where visitors can find suitable accommodation for their trips.</p>
                     </div>
-
                     <div class="about-features">
                         <div class="feature-card">
                             <span>01</span>
@@ -253,8 +200,6 @@
                 </div>
             </div>
         </section>
-
-        
         <section class="section" id="contact">
             <div class="container">
                 <div class="section-title">
@@ -262,12 +207,10 @@
                     <h2>Contact <span>Us</span></h2>
                     <p>Have a question or suggestion? Send us a message.</p>
                 </div>
-
                 <div class="contact-layout">
                     <div class="contact-info">
                         <h3>We'd Love to Hear From You</h3>
                         <p>If you have any questions, feedback or suggestions about StayEase, feel free to contact us using the form.</p>
-
                         <div class="contact-detail">
                             <span>✉</span>
                             <div>
@@ -290,64 +233,39 @@
                             </div>
                         </div>
                     </div>
-
                     <form class="form-card contact-form" id="contactForm">
                         <h3>Send Us a Message</h3>
-
                         <div class="input-group">
                             <label for="contactName">Your Name</label>
                             <input type="text" id="contactName" placeholder="Enter your full name" required maxlength="80">
                         </div>
-
                         <div class="input-group">
                             <label for="contactEmail">Email Address</label>
                             <input type="email" id="contactEmail" placeholder="Enter your email address" required maxlength="120">
                         </div>
-
                         <div class="input-group">
                             <label for="contactMessageInput">Your Message</label>
                             <textarea id="contactMessageInput" rows="5" placeholder="Write your message here..." required maxlength="1000"></textarea>
                         </div>
-
                         <button type="submit" class="btn btn-dark full">Send Message →</button>
                         <p id="contactStatus" class="message" role="status" aria-live="polite"></p>
                     </form>
                 </div>
             </div>
         </section>
-
     </main>
-
-
-    
-
     <footer class="footer">
-
         <div class="container footer-content">
-
             <a class="logo" href="#home">
-
                 Stay<span>Ease.</span>
-
             </a>
-
             <p>
-
                 Making every stay special.
-
             </p>
-
             <a href="#home">
-
                 Back to Top ↑
-
             </a>
-
         </div>
-
     </footer>
-
-
 </body>
-
 </html>
