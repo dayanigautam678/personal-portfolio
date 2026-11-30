@@ -84,7 +84,7 @@ button {
 .hero {
     height: 540px;
     position: relative;
-    background-image: url( "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1800&q=85" );
+    background-image: url("https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1800&q=85");
     background-position: center;
     background-size: cover;
     display: flex;
@@ -94,7 +94,7 @@ button {
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient( 90deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.24) );
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.24));
 }
 .hero-content {
     position: relative;
@@ -896,4 +896,134 @@ body.details-open main > section:not(#hotelDetails) {
     .hotel-card img {
         height: 220px;
     }
+}
+
+/* Hotel expenditure calculator */
+.expenditure-card[hidden] {
+    display: none !important;
+}
+.expenditure-card {
+    margin-top: 24px;
+    border-top: 4px solid var(--gold);
+}
+.expenditure-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 22px;
+}
+.expenditure-heading .eyebrow {
+    margin-bottom: 7px;
+}
+.expenditure-heading h2 {
+    margin-bottom: 5px;
+}
+.expense-selection {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+.expense-selection .input-group {
+    margin: 0;
+}
+.expense-selection input {
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 12px;
+    border: 1px solid #dedede;
+    border-radius: 5px;
+    font: inherit;
+}
+.expense-room-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 17px;
+    background: #f8f6f1;
+    border-radius: 6px;
+}
+.expense-room-summary div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+.expense-room-summary span,
+.expense-line span {
+    color: #777;
+    font-size: 13px;
+}
+.expense-room-summary strong {
+    color: var(--black);
+    overflow-wrap: anywhere;
+}
+.expense-breakdown {
+    margin-top: 23px;
+}
+.expense-breakdown h3 {
+    margin-bottom: 10px;
+    font-family: Georgia, serif;
+    font-size: 21px;
+}
+.expense-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+.expense-line strong {
+    text-align: right;
+    white-space: nowrap;
+}
+.grand-total-line {
+    margin-top: 5px;
+    padding: 16px 14px;
+    background: #f8f6f1;
+    border: 0;
+    border-left: 4px solid var(--gold);
+}
+.grand-total-line span,
+.grand-total-line strong {
+    color: var(--black);
+    font-size: 17px;
+    font-weight: 800;
+}
+.expense-book-btn {
+    width: 100%;
+    margin-top: 20px;
+}
+#expenseBookingMessage {
+    margin-top: 10px;
+}
+@media (max-width: 600px) {
+    .expense-selection,
+    .expense-room-summary {
+        grid-template-columns: 1fr;
+    }
+    .expense-line {
+        font-size: 13px;
+    }
+    .grand-total-line span,
+    .grand-total-line strong {
+        font-size: 15px;
+    }
+}
+
+/* Calculator note and keyboard focus */
+.expense-note {
+    margin: 14px 0 4px;
+    padding: 11px 13px;
+    border-left: 3px solid var(--gold);
+    background: #fbf9f4;
+    color: #716b60;
+    font-size: 12px;
+    line-height: 1.6;
+}
+.expense-selection input:focus-visible,
+.expense-book-btn:focus-visible {
+    outline: 3px solid rgba(177, 138, 73, 0.35);
+    outline-offset: 2px;
 }
