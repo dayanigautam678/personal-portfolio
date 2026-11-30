@@ -1,17 +1,20 @@
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
+
 if (menuToggle && navLinks) {
     menuToggle.addEventListener("click", function () {
         navLinks.classList.toggle("open");
         const isOpen = navLinks.classList.contains("open");
         menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
+
     document.querySelectorAll(".nav-links a").forEach(function (link) {
         link.addEventListener("click", function () {
             navLinks.classList.remove("open");
             menuToggle.setAttribute("aria-expanded", "false");
         });
     });
+
     document.addEventListener("click", function (event) {
         if (!navLinks.contains(event.target) && !menuToggle.contains(event.target)) {
             navLinks.classList.remove("open");
@@ -19,28 +22,35 @@ if (menuToggle && navLinks) {
         }
     });
 }
+
 const contactForm = document.getElementById("contactForm");
+
 if (contactForm) {
     contactForm.addEventListener("submit", function (event) {
         event.preventDefault();
+
         const name = document.getElementById("contactName").value.trim();
         const email = document.getElementById("contactEmail").value.trim().toLowerCase();
         const message = document.getElementById("contactMessageInput").value.trim();
         const status = document.getElementById("contactStatus");
+
         if (!name || !email || !message) {
             status.textContent = "Please fill in all fields.";
             return;
         }
+
         const contactData = {
             name: name,
             email: email,
             message: message,
             date: new Date().toISOString()
         };
+
         try {
             const messages = JSON.parse(localStorage.getItem("stayease_messages") || "[]");
             messages.push(contactData);
             localStorage.setItem("stayease_messages", JSON.stringify(messages));
+
             status.textContent = "Thank you! Your message has been saved successfully.";
             contactForm.reset();
         } catch (error) {
@@ -48,10 +58,12 @@ if (contactForm) {
         }
     });
 }
+
 const currencies = {
     INR: { symbol: "₹", locale: "en-IN" },
     PKR: { symbol: "PKR ", locale: "en-PK" }
 };
+
 const facilityIcons = {
     "Free Wi-Fi": "📶",
     "Swimming Pool": "🏊",
@@ -67,11 +79,13 @@ const facilityIcons = {
     "Valley View": "🏔️",
     "Private Balcony": "🌅"
 };
+
 const defaultGallery = [
     "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800",
     "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800",
     "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800"
 ];
+
 const hotels = [
     {
         id: "azure",
@@ -236,6 +250,14 @@ const hotels = [
         ]
     }
 ];
+
+// Demonstration rates. Replace these with actual rates if supplied by the hotels.
+hotels.forEach(function (hotel) {
+    hotel.foodRatePerGuestNight = hotel.currency === "INR" ? 750 : 2500;
+    hotel.serviceRatePerRoomNight = hotel.currency === "INR" ? 500 : 1500;
+    hotel.taxRate = 0.05;
+});
+
 const hotelSearch = document.getElementById("hotelSearch");
 const sortHotels = document.getElementById("sortHotels");
 const hotelGrid = document.getElementById("hotelGrid");
@@ -243,19 +265,24 @@ const hotelMessage = document.getElementById("hotelMessage");
 const noResults = document.getElementById("noResults");
 const hotelDetails = document.getElementById("hotelDetails");
 const roomContainer = document.getElementById("roomContainer");
-const bookNowBtn = document.getElementById("bookNowBtn");
+
 let currentHotel = null;
 let selectedRoom = null;
+
 function formatPrice(price, currency) {
     const info = currencies[currency];
     return info.symbol + Number(price).toLocaleString(info.locale);
 }
+
 function createHotelCard(hotel) {
     return `
         <div class="hotel-card" data-id="${hotel.id}">
             <img src="${hotel.images[0].replace("w=1200", "w=800")}" alt="${hotel.name}">
             <div class="hotel-info">
-                <div class="hotel-meta"><span>${(hotel.city + ", " + hotel.country).toUpperCase()}</span><b>★ ${hotel.rating}</b></div>
+                <div class="hotel-meta">
+                    <span>${(hotel.city + ", " + hotel.country).toUpperCase()}</span>
+                    <b>★ ${hotel.rating}</b>
+                </div>
                 <h3>${hotel.name}</h3>
                 <p>${hotel.summary || hotel.description}</p>
                 <div class="hotel-price">${formatPrice(hotel.price, hotel.currency)} <small>/ night</small></div>
@@ -265,33 +292,45 @@ function createHotelCard(hotel) {
         </div>
     `;
 }
+
 function comparePrice(a, b, direction) {
-    if (a.currency !== b.currency) return a.currency < b.currency ? -1 : 1;
+    if (a.currency !== b.currency) {
+        return a.currency < b.currency ? -1 : 1;
+    }
     return direction * (a.price - b.price);
 }
+
 function displayHotels() {
     if (!hotelGrid || !hotelSearch || !sortHotels) return;
+
     const searchValue = hotelSearch.value.toLowerCase().trim();
     const sortValue = sortHotels.value;
+
     const filteredHotels = hotels.filter(function (hotel) {
-        return hotel.name.toLowerCase().includes(searchValue) || hotel.city.toLowerCase().includes(searchValue);
+        return hotel.name.toLowerCase().includes(searchValue) ||
+            hotel.city.toLowerCase().includes(searchValue);
     });
+
     if (sortValue === "low") {
         filteredHotels.sort(function (a, b) {
             return comparePrice(a, b, 1);
         });
     }
+
     if (sortValue === "high") {
         filteredHotels.sort(function (a, b) {
             return comparePrice(a, b, -1);
         });
     }
+
     hotelGrid.innerHTML = filteredHotels.map(createHotelCard).join("");
     hotelMessage.textContent = filteredHotels.length + " hotels found.";
     noResults.hidden = filteredHotels.length !== 0;
 }
+
 function saveBookingDraft() {
     if (!currentHotel) return;
+
     const draft = {
         hotelId: currentHotel.id,
         hotelName: currentHotel.name,
@@ -300,6 +339,7 @@ function saveBookingDraft() {
         pricePerNight: selectedRoom ? selectedRoom.price : currentHotel.price,
         currency: currentHotel.currency
     };
+
     try {
         localStorage.setItem("selectedHotelId", currentHotel.id);
         localStorage.setItem("selectedRoomId", draft.roomId === null ? "" : draft.roomId);
@@ -308,9 +348,13 @@ function saveBookingDraft() {
         return;
     }
 }
+
 function displayFacilities(hotel) {
     const facilitiesContainer = document.getElementById("facilities");
+    if (!facilitiesContainer) return;
+
     facilitiesContainer.innerHTML = "";
+
     hotel.facilities.forEach(function (facility) {
         const div = document.createElement("div");
         div.className = "facility";
@@ -321,12 +365,17 @@ function displayFacilities(hotel) {
         facilitiesContainer.appendChild(div);
     });
 }
+
 function displayRooms(hotel) {
+    if (!roomContainer) return;
+
     roomContainer.innerHTML = "";
+
     hotel.rooms.forEach(function (room) {
         const roomCard = document.createElement("div");
         roomCard.className = "room-card";
         roomCard.id = "room-" + room.id;
+
         roomCard.innerHTML = `
             <div class="room-info">
                 <h3>${room.name}</h3>
@@ -338,94 +387,275 @@ function displayRooms(hotel) {
                 <button class="select-room-btn" type="button" data-room-id="${room.id}">Select Room</button>
             </div>
         `;
+
         roomContainer.appendChild(roomCard);
     });
 }
+
 function selectRoom(roomId) {
     if (!currentHotel || !currentHotel.rooms) return;
+
     selectedRoom = currentHotel.rooms.find(function (room) {
         return room.id === roomId;
     });
+
     if (!selectedRoom) return;
+
     roomContainer.querySelectorAll(".room-card").forEach(function (card) {
         card.classList.remove("selected");
     });
+
     const selectedCard = document.getElementById("room-" + roomId);
     if (selectedCard) selectedCard.classList.add("selected");
+
     document.getElementById("selectedRoomName").textContent = selectedRoom.name;
-    document.getElementById("selectedRoomPrice").textContent = formatPrice(selectedRoom.price, currentHotel.currency);
+    document.getElementById("selectedRoomPrice").textContent =
+        formatPrice(selectedRoom.price, currentHotel.currency);
+
+    const calculator = document.getElementById("expenditureCalculator");
+
+    if (calculator) {
+        calculator.hidden = false;
+
+        document.getElementById("expenseHotelName").textContent = currentHotel.name;
+        document.getElementById("expenseRoomName").textContent = selectedRoom.name;
+        document.getElementById("expenseRoomPrice").textContent =
+            formatPrice(selectedRoom.price, currentHotel.currency);
+        document.getElementById("expenseBookingMessage").textContent = "";
+
+        calculateExpenditure();
+    }
+
     saveBookingDraft();
 }
+
 function openDetails(hotelId) {
     const hotel = hotels.find(function (item) {
         return item.id === hotelId;
     });
+
     if (!hotel || !hotelDetails) return;
+
     currentHotel = hotel;
     selectedRoom = null;
+
     document.getElementById("hotelName").textContent = hotel.name;
     document.getElementById("hotelLocation").textContent = "📍 " + hotel.location;
     document.getElementById("hotelRating").textContent = hotel.rating;
-    document.getElementById("startingPrice").textContent = formatPrice(hotel.price, hotel.currency);
+    document.getElementById("startingPrice").textContent =
+        formatPrice(hotel.price, hotel.currency);
     document.getElementById("hotelDescription").textContent = hotel.description;
+
     document.getElementById("mainImage").src = hotel.images[0];
     document.getElementById("sideImage1").src = hotel.images[1];
     document.getElementById("sideImage2").src = hotel.images[2];
     document.getElementById("sideImage3").src = hotel.images[3];
+
     document.getElementById("facilitiesCard").hidden = !hotel.facilities;
     document.getElementById("roomsCard").hidden = !hotel.rooms;
     document.getElementById("selectedRoomBlock").hidden = !hotel.rooms;
+
     if (hotel.facilities) displayFacilities(hotel);
+
+    const expenditureCalculator = document.getElementById("expenditureCalculator");
+    if (expenditureCalculator) expenditureCalculator.hidden = true;
+
+    document.getElementById("expenseBookingMessage").textContent = "";
+
+    guestCountInput.value = 1;
+    nightCountInput.value = 1;
+
+    document.getElementById("selectedRoomName").textContent = "Select a room";
+    document.getElementById("selectedRoomPrice").textContent = "-";
+
     if (hotel.rooms) {
         displayRooms(hotel);
-        selectRoom(hotel.rooms[0].id);
     } else {
-        document.getElementById("selectedRoomPrice").textContent = formatPrice(hotel.price, hotel.currency);
+        document.getElementById("selectedRoomPrice").textContent =
+            formatPrice(hotel.price, hotel.currency);
     }
+
     document.body.classList.add("details-open");
     window.scrollTo({ top: 0, behavior: "instant" });
 }
+
 function closeDetails() {
     document.body.classList.remove("details-open");
     currentHotel = null;
     selectedRoom = null;
 }
-if (hotelSearch) hotelSearch.addEventListener("input", displayHotels);
-if (sortHotels) sortHotels.addEventListener("change", displayHotels);
+
+if (hotelSearch) {
+    hotelSearch.addEventListener("input", displayHotels);
+}
+
+if (sortHotels) {
+    sortHotels.addEventListener("change", displayHotels);
+}
+
 if (hotelGrid) {
     hotelGrid.addEventListener("click", function (event) {
         const card = event.target.closest(".hotel-card");
         if (!card) return;
+
         const hotel = hotels.find(function (item) {
             return item.id === card.dataset.id;
         });
-        if (event.target.closest(".details-btn")) openDetails(hotel.id);
-        if (event.target.closest(".book-btn")) {
-            alert("You selected " + hotel.name + "\nPrice: " + formatPrice(hotel.price, hotel.currency) + " per night.\n\nBooking system will be available soon!");
+
+        if (!hotel) return;
+
+        if (event.target.closest(".details-btn") || event.target.closest(".book-btn")) {
+            openDetails(hotel.id);
+
+            if (event.target.closest(".book-btn")) {
+                document.getElementById("roomsCard").scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
         }
     });
 }
+
 if (roomContainer) {
     roomContainer.addEventListener("click", function (event) {
         const button = event.target.closest(".select-room-btn");
-        if (button) selectRoom(Number(button.dataset.roomId));
-    });
-}
-if (bookNowBtn) {
-    bookNowBtn.addEventListener("click", function () {
-        if (!currentHotel) return;
-        if (currentHotel.rooms && !selectedRoom) {
-            alert("Please select a room first.");
-            return;
+
+        if (button) {
+            selectRoom(Number(button.dataset.roomId));
         }
-        saveBookingDraft();
-        const roomText = selectedRoom ? " (" + selectedRoom.name + ")" : "";
-        const price = selectedRoom ? selectedRoom.price : currentHotel.price;
-        alert("You selected " + currentHotel.name + roomText + "\nPrice: " + formatPrice(price, currentHotel.currency) + " per night.\n\nBooking system will be available soon!");
     });
 }
+
 document.addEventListener("click", function (event) {
     const link = event.target.closest('a[href^="#"]');
-    if (link && document.body.classList.contains("details-open")) closeDetails();
+
+    if (link && document.body.classList.contains("details-open")) {
+        closeDetails();
+    }
 });
+
+// Hotel expenditure calculator
+
+const guestCountInput = document.getElementById("guestCount");
+const nightCountInput = document.getElementById("nightCount");
+const expenseBookNow = document.getElementById("expenseBookNow");
+
+let latestExpenditure = null;
+
+function calculateExpenditure() {
+    if (!currentHotel || !selectedRoom || !guestCountInput || !nightCountInput) {
+        return;
+    }
+
+    const guests = Number(guestCountInput.value);
+    const nights = Number(nightCountInput.value);
+    const message = document.getElementById("expenseBookingMessage");
+
+    if (
+        !Number.isInteger(guests) || guests < 1 || guests > 20 ||
+        !Number.isInteger(nights) || nights < 1 || nights > 30
+    ) {
+        latestExpenditure = null;
+        message.textContent = "Please enter 1–20 guests and 1–30 nights using whole numbers.";
+        return;
+    }
+
+    message.textContent = "";
+
+    // Demonstration rule: each room accommodates a maximum of two guests.
+    const rooms = Math.ceil(guests / 2);
+
+    const roomTotal = selectedRoom.price * rooms * nights;
+    const foodTotal = currentHotel.foodRatePerGuestNight * guests * nights;
+    const serviceTotal = currentHotel.serviceRatePerRoomNight * rooms * nights;
+
+    const subtotal = roomTotal + foodTotal + serviceTotal;
+    const taxTotal = subtotal * currentHotel.taxRate;
+    const grandTotal = subtotal + taxTotal;
+
+    document.getElementById("requiredRooms").textContent = rooms;
+
+    document.getElementById("foodLabel").textContent =
+        "Food (" + formatPrice(currentHotel.foodRatePerGuestNight, currentHotel.currency) +
+        " / guest / night)";
+
+    document.getElementById("serviceLabel").textContent =
+        "Service (" + formatPrice(currentHotel.serviceRatePerRoomNight, currentHotel.currency) +
+        " / room / night)";
+
+    document.getElementById("roomTotal").textContent =
+        formatPrice(roomTotal, currentHotel.currency);
+
+    document.getElementById("foodTotal").textContent =
+        formatPrice(foodTotal, currentHotel.currency);
+
+    document.getElementById("serviceTotal").textContent =
+        formatPrice(serviceTotal, currentHotel.currency);
+
+    document.getElementById("taxTotal").textContent =
+        formatPrice(taxTotal, currentHotel.currency);
+
+    document.getElementById("grandTotal").textContent =
+        formatPrice(grandTotal, currentHotel.currency);
+
+    latestExpenditure = {
+        hotelId: currentHotel.id,
+        hotelName: currentHotel.name,
+        roomId: selectedRoom.id,
+        roomName: selectedRoom.name,
+        currency: currentHotel.currency,
+        guests: guests,
+        nights: nights,
+        roomsRequired: rooms,
+        roomCharges: roomTotal,
+        foodExpenses: foodTotal,
+        serviceCharges: serviceTotal,
+        taxes: taxTotal,
+        taxRate: currentHotel.taxRate,
+        foodRatePerGuestNight: currentHotel.foodRatePerGuestNight,
+        serviceRatePerRoomNight: currentHotel.serviceRatePerRoomNight,
+        grandTotal: grandTotal
+    };
+}
+
+if (guestCountInput) {
+    guestCountInput.addEventListener("input", calculateExpenditure);
+}
+
+if (nightCountInput) {
+    nightCountInput.addEventListener("input", calculateExpenditure);
+}
+
+if (expenseBookNow) {
+    expenseBookNow.addEventListener("click", function () {
+        if (!currentHotel || !selectedRoom) {
+            document.getElementById("expenseBookingMessage").textContent =
+                "Please select a room first.";
+            return;
+        }
+
+        calculateExpenditure();
+
+        if (!latestExpenditure) return;
+
+        try {
+            localStorage.setItem(
+                "stayease_expenditure",
+                JSON.stringify({
+                    ...latestExpenditure,
+                    savedAt: new Date().toISOString(),
+                    status: "Demo estimate only"
+                })
+            );
+
+            document.getElementById("expenseBookingMessage").textContent =
+                "Your estimate has been saved in this browser. This is not a confirmed booking.";
+        } catch (error) {
+            document.getElementById("expenseBookingMessage").textContent =
+                "Unable to save the estimate in this browser.";
+        }
+    });
+}
+
 displayHotels();
