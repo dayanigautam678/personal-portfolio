@@ -13,50 +13,31 @@
 <body>
     <header class="header">
         <nav class="navbar container">
-            <a class="logo" href="#home">
-                Stay<span>Ease.</span>
-            </a>
-            <button
-                class="menu-toggle"
-                id="menuToggle"
-                aria-label="Open navigation"
-                aria-expanded="false">
-                ☰
-            </button>
+            <a class="logo" href="#home">Stay<span>Ease.</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
             <div class="nav-links" id="navLinks">
-                <a href="#home">Home</a>
-                <a href="#hotels">Hotels</a>
-                <a href="#booking">Booking</a>
-                <a href="#calculator">Calculator</a>
-                <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-                <a class="nav-account" href="#account">
-                    Login / Register
-                </a>
+            <a href="#home">Home</a>
+            <a href="#hotels">Hotels</a>
+            <a href="#hotels">Book a Stay</a>
+            <a href="#hotels">Estimate Cost</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a class="nav-account" href="#login">Login / Register</a>
             </div>
         </nav>
     </header>
+
     <main>
         <section class="hero" id="home">
             <div class="hero-overlay"></div>
             <div class="container hero-content">
-                <p class="eyebrow">
-                    WELCOME TO STAYEASE
-                </p>
-                <h1>
-                    Find your perfect<br>
-                    <span>place to stay.</span>
-                </h1>
-                <p class="hero-description">
-                    Discover beautiful hotels, comfortable rooms
-                    and memorable experiences.
-                </p>
-                <a class="btn btn-gold" href="#hotels">
-                    Explore Hotels
-                    <span>→</span>
-                </a>
+                <p class="eyebrow">WELCOME TO STAYEASE</p>
+                <h1>Find your perfect<br><span>place to stay.</span></h1>
+                <p class="hero-description">Discover beautiful hotels, comfortable rooms and memorable experiences.</p>
+                <a class="btn btn-gold" href="#hotels">Explore Hotels <span>→</span></a>
             </div>
         </section>
+
         <section class="section soft" id="hotels">
             <div class="container">
                 <div class="section-title">
@@ -64,6 +45,7 @@
                     <h2>Discover Our <span>Hotels</span></h2>
                     <p>Find comfortable stays at beautiful destinations.</p>
                 </div>
+
                 <div class="hotel-filters">
                     <input type="search" id="hotelSearch" placeholder="Search hotel or city..." aria-label="Search hotels by name or city">
                     <select id="sortHotels" aria-label="Sort hotels by price">
@@ -72,20 +54,21 @@
                         <option value="high">Price: High to Low</option>
                     </select>
                 </div>
+
                 <p id="hotelMessage" class="hotel-message" aria-live="polite">8 hotels found.</p>
                 <div class="hotel-grid" id="hotelGrid"></div>
                 <div id="noResults" class="hotel-no-results" hidden>No hotels found. Try another hotel name or city.</div>
             </div>
         </section>
+
         <section class="details-page" id="hotelDetails">
             <div class="container">
                 <div class="breadcrumb">
-                    <a href="#home">Home</a>
-                    <span>/</span>
-                    <a href="#hotels">Hotels</a>
-                    <span>/</span>
+                    <a href="#home">Home</a><span>/</span>
+                    <a href="#hotels">Hotels</a><span>/</span>
                     <span>Hotel Details</span>
                 </div>
+
                 <section class="hotel-heading">
                     <div>
                         <span class="tag">PREMIUM STAY</span>
@@ -103,6 +86,7 @@
                         <small>per night</small>
                     </div>
                 </section>
+
                 <section class="gallery" id="gallery">
                     <div class="main-image">
                         <img id="mainImage" alt="Hotel main view">
@@ -113,22 +97,97 @@
                         <img id="sideImage3" alt="Hotel room">
                     </div>
                 </section>
+
                 <section class="details-layout">
                     <div class="hotel-content">
                         <section class="content-card">
                             <h2>About This Hotel</h2>
                             <p id="hotelDescription"></p>
                         </section>
+
                         <section class="content-card" id="facilitiesCard">
                             <h2>Hotel Facilities</h2>
                             <div class="facilities" id="facilities"></div>
                         </section>
+
                         <section class="content-card" id="roomsCard">
                             <h2>Choose Your Room</h2>
                             <p class="section-subtitle">Select a room that suits your comfort and budget.</p>
                             <div id="roomContainer" class="room-container"></div>
                         </section>
+
+                        <section class="content-card expenditure-card" id="expenditureCalculator" hidden>
+                            <div class="expenditure-heading">
+                                <div>
+                                    <p class="eyebrow dark">PLAN YOUR STAY</p>
+                                    <h2>Expenditure Calculator</h2>
+                                    <p class="section-subtitle">Review your estimated expenses before booking.</p>
+                                </div>
+                            </div>
+
+                            <div class="expense-selection">
+                                <div class="input-group">
+                                    <label for="guestCount">Number of Guests</label>
+                                    <input type="number" id="guestCount" min="1" max="20" step="1" value="1" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="nightCount">Number of Nights</label>
+                                    <input type="number" id="nightCount" min="1" max="30" step="1" value="1" required>
+                                </div>
+                            </div>
+
+                            <div class="expense-room-summary">
+                                <div>
+                                    <span>Selected Hotel</span>
+                                    <strong id="expenseHotelName">-</strong>
+                                </div>
+                                <div>
+                                    <span>Selected Room</span>
+                                    <strong id="expenseRoomName">-</strong>
+                                </div>
+                                <div>
+                                    <span>Room price per night</span>
+                                    <strong id="expenseRoomPrice">-</strong>
+                                </div>
+                                <div>
+                                    <span>Rooms required</span>
+                                    <strong id="requiredRooms">1</strong>
+                                </div>
+                            </div>
+
+                            <p class="expense-note">
+                                Estimate assumptions: up to 2 guests per room. Food and service rates are sample values for this frontend demonstration; actual hotel charges may differ.
+                            </p>
+
+                            <div class="expense-breakdown">
+                                <h3>Expense Breakdown</h3>
+                                <div class="expense-line">
+                                    <span>Room Charges</span>
+                                    <strong id="roomTotal">-</strong>
+                                </div>
+                                <div class="expense-line">
+                                    <span id="foodLabel">Food Expenses</span>
+                                    <strong id="foodTotal">-</strong>
+                                </div>
+                                <div class="expense-line">
+                                    <span id="serviceLabel">Service Charges</span>
+                                    <strong id="serviceTotal">-</strong>
+                                </div>
+                                <div class="expense-line">
+                                    <span>Taxes (5%)</span>
+                                    <strong id="taxTotal">-</strong>
+                                </div>
+                                <div class="expense-line grand-total-line">
+                                    <span>Grand Total</span>
+                                    <strong id="grandTotal">-</strong>
+                                </div>
+                            </div>
+
+                            <button id="expenseBookNow" class="book-btn expense-book-btn" type="button">Book Now →</button>
+                            <p id="expenseBookingMessage" class="message" role="status" aria-live="polite"></p>
+                        </section>
                     </div>
+
                     <aside class="booking-sidebar">
                         <div class="booking-card">
                             <span class="availability">● Available for booking</span>
@@ -142,30 +201,22 @@
                                 <span>Price per night</span>
                                 <h2 id="selectedRoomPrice"></h2>
                             </div>
-                            <button id="bookNowBtn" class="book-btn" type="button">Book Now →</button>
                             <p class="secure-text">✓ Comfortable stay · Easy booking</p>
                         </div>
                     </aside>
                 </section>
+
                 <section class="content-card information">
                     <h2>Important Information</h2>
                     <div class="info-grid">
-                        <div>
-                            <h3>Check-in</h3>
-                            <p>From 2:00 PM</p>
-                        </div>
-                        <div>
-                            <h3>Check-out</h3>
-                            <p>Until 12:00 PM</p>
-                        </div>
-                        <div>
-                            <h3>Cancellation</h3>
-                            <p>Subject to room policy</p>
-                        </div>
+                        <div><h3>Check-in</h3><p>From 2:00 PM</p></div>
+                        <div><h3>Check-out</h3><p>Until 12:00 PM</p></div>
+                        <div><h3>Cancellation</h3><p>Subject to room policy</p></div>
                     </div>
                 </section>
             </div>
         </section>
+
         <section class="section soft" id="about">
             <div class="container">
                 <div class="section-title">
@@ -181,25 +232,14 @@
                         <p>We aim to provide a simple and user-friendly experience where visitors can find suitable accommodation for their trips.</p>
                     </div>
                     <div class="about-features">
-                        <div class="feature-card">
-                            <span>01</span>
-                            <h4>Easy Hotel Search</h4>
-                            <p>Find hotels according to your destination.</p>
-                        </div>
-                        <div class="feature-card">
-                            <span>02</span>
-                            <h4>Simple Booking</h4>
-                            <p>Submit your booking details easily.</p>
-                        </div>
-                        <div class="feature-card">
-                            <span>03</span>
-                            <h4>Price Calculator</h4>
-                            <p>Estimate your hotel expenses before booking.</p>
-                        </div>
+                        <div class="feature-card"><span>01</span><h4>Easy Hotel Search</h4><p>Find hotels according to your destination.</p></div>
+                        <div class="feature-card"><span>02</span><h4>Simple Booking</h4><p>Submit your booking details easily.</p></div>
+                        <div class="feature-card"><span>03</span><h4>Price Calculator</h4><p>Estimate your hotel expenses before booking.</p></div>
                     </div>
                 </div>
             </div>
         </section>
+
         <section class="section" id="contact">
             <div class="container">
                 <div class="section-title">
@@ -213,26 +253,18 @@
                         <p>If you have any questions, feedback or suggestions about StayEase, feel free to contact us using the form.</p>
                         <div class="contact-detail">
                             <span>✉</span>
-                            <div>
-                                <h4>Email Support</h4>
-                                <p>Contact us through the message form.</p>
-                            </div>
+                            <div><h4>Email Support</h4><p>Contact us through the message form.</p></div>
                         </div>
                         <div class="contact-detail">
                             <span>⌖</span>
-                            <div>
-                                <h4>Our Platform</h4>
-                                <p>StayEase Hotel Booking Website</p>
-                            </div>
+                            <div><h4>Our Platform</h4><p>StayEase Hotel Booking Website</p></div>
                         </div>
                         <div class="contact-detail">
                             <span>◷</span>
-                            <div>
-                                <h4>Support</h4>
-                                <p>We welcome your questions and feedback.</p>
-                            </div>
+                            <div><h4>Support</h4><p>We welcome your questions and feedback.</p></div>
                         </div>
                     </div>
+
                     <form class="form-card contact-form" id="contactForm">
                         <h3>Send Us a Message</h3>
                         <div class="input-group">
@@ -254,17 +286,12 @@
             </div>
         </section>
     </main>
+
     <footer class="footer">
         <div class="container footer-content">
-            <a class="logo" href="#home">
-                Stay<span>Ease.</span>
-            </a>
-            <p>
-                Making every stay special.
-            </p>
-            <a href="#home">
-                Back to Top ↑
-            </a>
+            <a class="logo" href="#home">Stay<span>Ease.</span></a>
+            <p>Making every stay special.</p>
+            <a href="#home">Back to Top ↑</a>
         </div>
     </footer>
 </body>
