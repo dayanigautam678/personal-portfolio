@@ -20,13 +20,13 @@
             <div class="nav-links" id="navLinks">
             <a href="#home">Home</a>
             <a href="#hotels">Hotels</a>
-            <a href="#hotels">Book a Stay</a>
-            <a href="#hotels">Estimate Cost</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
+            <a href="#booking">Booking</a>
+            <a href="#calculator">Calculator</a>
+            <a href="#about">About Us</a>
             <a href="#profileSection">My Profile</a>
             <a href="#bookingHistorySection">Booking History</a>
-            <a class="nav-account" href="#login">Login / Register</a>
+            <a href="#contact">Contact</a>
+            <a class="nav-account" id="navAccount" href="#login">Login / Register</a>
             </div>
         </nav>
     </header>
@@ -171,7 +171,8 @@
                                     <strong id="grandTotal">-</strong>
                                 </div>
                             </div>
-                            <button id="expenseBookNow" class="book-btn expense-book-btn" type="button">Book Now →</button>
+                            <button id="proceedBookingBtn" class="book-btn expense-book-btn" type="button">Book Now →</button>
+                            <button id="expenseBookNow" class="book-btn expense-book-btn secondary-btn" type="button">Save Estimate</button>
                             <p id="expenseBookingMessage" class="message" role="status" aria-live="polite"></p>
                         </section>
                     </div>
@@ -188,6 +189,7 @@
                                 <span>Price per night</span>
                                 <h2 id="selectedRoomPrice"></h2>
                             </div>
+                            <button id="sidebarBookNow" class="book-btn" type="button">Book This Hotel →</button>
                             <p class="secure-text">✓ Comfortable stay · Easy booking</p>
                         </div>
                     </aside>
@@ -202,10 +204,179 @@
                 </section>
             </div>
         </section>
+        <section class="section" id="booking">
+            <div class="container">
+                <div class="section-title">
+                    <p class="eyebrow dark">RESERVE YOUR STAY</p>
+                    <h2>Book Your <span>Stay</span></h2>
+                    <p>Fill in your details below to reserve your hotel room.</p>
+                </div>
+                <div class="booking-layout">
+                    <form class="form-card booking-form" id="bookingForm" novalidate>
+                        <h3>Booking Details</h3>
+                        <div class="booking-row">
+                            <div class="input-group">
+                                <label for="bookingName">Customer Name</label>
+                                <input type="text" id="bookingName" placeholder=" Enter your full name" autocomplete="name" maxlength="80" aria-describedby="bookingNameError">
+                                <small class="field-error" id="bookingNameError"></small>
+                            </div>
+                            <div class="input-group">
+                                <label for="bookingEmail">Email Address</label>
+                                <input type="text" id="bookingEmail" placeholder=" Enter your Email address" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="bookingEmailError">
+                                <small class="field-error" id="bookingEmailError"></small>
+                            </div>
+                        </div>
+                        <div class="booking-row">
+                            <div class="input-group">
+                                <label for="bookingPhone">Phone Number</label>
+                                <input type="tel" id="bookingPhone" placeholder=" Enter your phone number " autocomplete="tel" maxlength="20" aria-describedby="bookingPhoneError">
+                                <small class="field-error" id="bookingPhoneError"></small>
+                            </div>
+                            <div class="input-group">
+                                <label for="bookingGuests">Number of Guests</label>
+                                <input type="number" id="bookingGuests" min="1" max="20" step="1" value="1" aria-describedby="bookingGuestsError">
+                                <small class="field-error" id="bookingGuestsError"></small>
+                            </div>
+                        </div>
+                        <div class="booking-row">
+                            <div class="input-group">
+                                <label for="bookingHotel">Selected Hotel</label>
+                                <select id="bookingHotel" aria-describedby="bookingHotelError"></select>
+                                <small class="field-error" id="bookingHotelError"></small>
+                            </div>
+                            <div class="input-group">
+                                <label for="bookingRoom">Room Type</label>
+                                <select id="bookingRoom" aria-describedby="bookingRoomError"></select>
+                                <small class="field-error" id="bookingRoomError"></small>
+                            </div>
+                        </div>
+                        <div class="booking-row">
+                            <div class="input-group">
+                                <label for="bookingCheckIn">Check-in Date</label>
+                                <input type="date" id="bookingCheckIn" aria-describedby="bookingCheckInError">
+                                <small class="field-error" id="bookingCheckInError"></small>
+                            </div>
+                            <div class="input-group">
+                                <label for="bookingCheckOut">Check-out Date</label>
+                                <input type="date" id="bookingCheckOut" aria-describedby="bookingCheckOutError">
+                                <small class="field-error" id="bookingCheckOutError"></small>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-dark full">Book Now →</button>
+                        <p id="bookingStatus" class="message" role="status" aria-live="polite"></p>
+                        <div id="bookingConfirmation" class="booking-confirmation" hidden></div>
+                    </form>
+                    <aside class="booking-summary" aria-label="Booking summary">
+                        <div class="booking-summary-image" id="bookingSummaryImage" role="img" aria-label="Selected hotel"></div>
+                        <div class="booking-summary-body">
+                            <span class="booking-summary-label">Your Selection</span>
+                            <h3 id="bookingSummaryHotel">Select a hotel</h3>
+                            <p class="booking-summary-location" id="bookingSummaryLocation">Choose a hotel to see its details.</p>
+                            <div class="booking-summary-lines">
+                                <div><span>Room type</span><strong id="bookingSummaryRoom">-</strong></div>
+                                <div><span>Price per night</span><strong id="bookingSummaryPrice">-</strong></div>
+                                <div><span>Number of nights</span><strong id="bookingSummaryNights">-</strong></div>
+                            </div>
+                            <div class="booking-summary-total">
+                                <span>Total Price</span>
+                                <strong id="bookingSummaryTotal">-</strong>
+                            </div>
+                            <p class="booking-summary-note">Room price is per room for the selected nights. Taxes and meals are not included. This is a demo booking and no payment is taken.</p>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+        <section class="section soft" id="calculator">
+            <div class="container">
+                <div class="section-title">
+                    <p class="eyebrow dark">PLAN YOUR BUDGET</p>
+                    <h2>Price <span>Calculator</span></h2>
+                    <p>Estimate the total cost of your hotel stay before you book.</p>
+                </div>
+                <div class="calc-layout">
+                    <form class="form-card calc-form" id="calcForm" novalidate>
+                        <h3>Estimate Your Stay</h3>
+                        <div class="input-group">
+                            <label for="calcHotel">Select Hotel</label>
+                            <select id="calcHotel" aria-describedby="calcHotelError"></select>
+                            <small class="field-error" id="calcHotelError"></small>
+                        </div>
+                        <div class="input-group">
+                            <label for="calcPrice">Price per Night</label>
+                            <input type="text" id="calcPrice" value="-" readonly>
+                        </div>
+                        <div class="calc-row">
+                            <div class="input-group">
+                                <label for="calcNights">Number of Nights</label>
+                                <input type="number" id="calcNights" min="1" max="30" step="1" value="3" aria-describedby="calcNightsError">
+                                <small class="field-error" id="calcNightsError"></small>
+                            </div>
+                            <div class="input-group">
+                                <label for="calcGuests">Number of Guests</label>
+                                <input type="number" id="calcGuests" min="1" max="20" step="1" value="2" aria-describedby="calcGuestsError">
+                                <small class="field-error" id="calcGuestsError"></small>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-dark full">Calculate Price →</button>
+                        <p id="calcStatus" class="message" role="status" aria-live="polite"></p>
+                    </form>
+                    <aside class="calc-result" aria-live="polite">
+                        <span class="calc-result-label">Total Estimated Price</span>
+                        <strong class="calc-total" id="calcTotal">-</strong>
+                        <div class="calc-breakdown">
+                            <div><span>Hotel</span><strong id="calcResultHotel">-</strong></div>
+                            <div><span>Price per night</span><strong id="calcResultPrice">-</strong></div>
+                            <div><span>Number of nights</span><strong id="calcResultNights">-</strong></div>
+                            <div><span>Rooms required</span><strong id="calcResultRooms">-</strong></div>
+                        </div>
+                        <p class="calc-note">Up to 2 guests per room. Example: ₹2,000 per night × 3 nights = ₹6,000. Taxes, food and service charges are not included.</p>
+                        <button type="button" class="btn btn-gold full" id="calcBookBtn">Book This Hotel →</button>
+                    </aside>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-title">
+                    <p class="eyebrow dark">WHO WE ARE</p>
+                    <h2>About <span>StayEase</span></h2>
+                    <p>Making every journey comfortable and memorable.</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Your Comfort, Our Priority</h3>
+                        <p><strong>Welcome to StayEase</strong> &mdash; a modern hotel booking website that makes finding, comparing and booking comfortable accommodation simple and stress-free.</p>
+                        <p>Our platform helps travellers explore hotels, view rooms and facilities, compare prices and estimate their total stay expenses before they book.</p>
+                        <div class="about-purpose">
+                            <span class="about-purpose-label">Project Purpose</span>
+                            <p>StayEase is a team project developed during the SpireX Foundation internship to demonstrate a complete hotel booking experience &mdash; from browsing hotels to booking history &mdash; using HTML, CSS and JavaScript.</p>
+                        </div>
+                        <ul class="about-highlights">
+                            <li>Trusted hotel information</li>
+                            <li>Clear and transparent pricing</li>
+                            <li>Simple, user-friendly design</li>
+                        </ul>
+                    </div>
+                    <div class="about-features">
+                        <h3 class="about-features-title">Main Features</h3>
+                        <div class="feature-grid">
+                            <div class="feature-card"><span>01</span><h4>Easy Hotel Search</h4><p>Search and filter hotels by destination and price.</p></div>
+                            <div class="feature-card"><span>02</span><h4>Hotel Details</h4><p>View photos, facilities, room types and policies.</p></div>
+                            <div class="feature-card"><span>03</span><h4>Price Calculator</h4><p>Estimate your total stay cost before booking.</p></div>
+                            <div class="feature-card"><span>04</span><h4>Simple Booking</h4><p>Submit your booking details in a few clicks.</p></div>
+                            <div class="feature-card"><span>05</span><h4>User Account</h4><p>Register, log in and manage your profile.</p></div>
+                            <div class="feature-card"><span>06</span><h4>Booking History</h4><p>Review all your previous bookings in one place.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <span class="anchor-alias" id="account"></span>
         <section class="auth-page" id="login">
             <div class="auth-box" id="authBox">
                 <div class="form-container sign-up-container">
-                    <form id="signupForm">
+                    <form id="signupForm" novalidate>
                         <h1>Create Account</h1>
                         <p class="sub">Begin your journey with us</p>
                         <input type="text" placeholder="Full Name" id="name" required>
@@ -213,6 +384,7 @@
                         <input type="tel" placeholder="Phone Number" id="phone" required>
                         <input type="password" placeholder="Password" id="signupPassword" required>
                         <input type="password" placeholder="Confirm Password" id="confirmPassword" required>
+                        <p class="auth-msg" id="signupMsg" role="alert" aria-live="polite"></p>
                         <button type="submit">SIGN UP</button>
                         <p class="switch-text">
                             Already have an account?
@@ -221,11 +393,11 @@
                     </form>
                 </div>
                 <div class="form-container sign-in-container">
-                    <form id="loginForm">
+                    <form id="loginForm" novalidate>
                         <h1>Welcome Back</h1>
                         <p class="sub">Sign in to continue your journey</p>
-                        <input type="email" placeholder="Email Address" required>
-                        <input type="password" placeholder="Password" required>
+                        <input type="email" placeholder="Email Address" id="loginEmail" required>
+                        <input type="password" placeholder="Password" id="loginPassword" required>
                         <div class="options">
                             <label>
                                 <input type="checkbox">
@@ -233,6 +405,7 @@
                             </label>
                             <a href="#login">Forgot password?</a>
                         </div>
+                        <p class="auth-msg" id="loginMsg" role="alert" aria-live="polite"></p>
                         <button type="submit">LOGIN</button>
                         <p class="switch-text">
                             Don't have an account?
@@ -256,82 +429,14 @@
                 </div>
             </div>
         </section>
-        <section class="section soft" id="about">
-            <div class="container">
-                <div class="section-title">
-                    <p class="eyebrow dark">WHO WE ARE</p>
-                    <h2>About <span>StayEase</span></h2>
-                    <p>Making every journey comfortable and memorable.</p>
-                </div>
-                <div class="about-content">
-                    <div class="about-text">
-                        <h3>Your Comfort, Our Priority</h3>
-                        <p>StayEase is a hotel booking website designed to make finding and booking comfortable accommodation simple and convenient.</p>
-                        <p>Our platform helps users explore different hotels, compare prices, check hotel details and estimate their booking expenses.</p>
-                        <p>We aim to provide a simple and user-friendly experience where visitors can find suitable accommodation for their trips.</p>
-                    </div>
-                    <div class="about-features">
-                        <div class="feature-card"><span>01</span><h4>Easy Hotel Search</h4><p>Find hotels according to your destination.</p></div>
-                        <div class="feature-card"><span>02</span><h4>Simple Booking</h4><p>Submit your booking details easily.</p></div>
-                        <div class="feature-card"><span>03</span><h4>Price Calculator</h4><p>Estimate your hotel expenses before booking.</p></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="section" id="contact">
-            <div class="container">
-                <div class="section-title">
-                    <p class="eyebrow dark">GET IN TOUCH</p>
-                    <h2>Contact <span>Us</span></h2>
-                    <p>Have a question or suggestion? Send us a message.</p>
-                </div>
-                <div class="contact-layout">
-                    <div class="contact-info">
-                        <h3>We'd Love to Hear From You</h3>
-                        <p>If you have any questions, feedback or suggestions about StayEase, feel free to contact us using the form.</p>
-                        <div class="contact-detail">
-                            <span>✉</span>
-                            <div><h4>Email Support</h4><p>Contact us through the message form.</p></div>
-                        </div>
-                        <div class="contact-detail">
-                            <span>⌖</span>
-                            <div><h4>Our Platform</h4><p>StayEase Hotel Booking Website</p></div>
-                        </div>
-                        <div class="contact-detail">
-                            <span>◷</span>
-                            <div><h4>Support</h4><p>We welcome your questions and feedback.</p></div>
-                        </div>
-                    </div>
-                    <form class="form-card contact-form" id="contactForm">
-                        <h3>Send Us a Message</h3>
-                        <div class="input-group">
-                            <label for="contactName">Your Name</label>
-                            <input type="text" id="contactName" placeholder="Enter your full name" required maxlength="80">
-                        </div>
-                        <div class="input-group">
-                            <label for="contactEmail">Email Address</label>
-                            <input type="email" id="contactEmail" placeholder="Enter your email address" required maxlength="120">
-                        </div>
-                        <div class="input-group">
-                            <label for="contactMessageInput">Your Message</label>
-                            <textarea id="contactMessageInput" rows="5" placeholder="Write your message here..." required maxlength="1000"></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-dark full">Send Message →</button>
-                        <p id="contactStatus" class="message" role="status" aria-live="polite"></p>
-                    </form>
-                </div>
-            </div>
-        </section>
-        <!-- USER PROFILE SECTION -->
+<span class="anchor-alias" id="profile"></span>
 <section class="section soft" id="profileSection">
     <div class="container">
-
         <div class="section-title">
             <p class="eyebrow dark">MY ACCOUNT</p>
             <h2>User <span>Profile</span></h2>
             <p>Manage your personal information.</p>
         </div>
-
         <div class="profile-card">
             <div class="profile-heading">
                 <div class="profile-avatar" id="profileAvatar">U</div>
@@ -340,76 +445,59 @@
                     <p>StayEase Member</p>
                 </div>
             </div>
-
             <form id="profileForm">
-
                 <div class="profile-fields">
                     <div class="input-group">
                         <label for="profileName">Full Name</label>
                         <input type="text" id="profileName"
                             placeholder="Enter your full name" required>
                     </div>
-
                     <div class="input-group">
                         <label for="profileEmail">Email Address</label>
                         <input type="email" id="profileEmail"
                             placeholder="Enter your email" required>
                     </div>
-
                     <div class="input-group">
                         <label for="profilePhone">Phone Number</label>
                         <input type="tel" id="profilePhone"
                             placeholder="Enter your phone number">
                     </div>
-
                     <div class="input-group">
                         <label for="profileCity">City</label>
                         <input type="text" id="profileCity"
                             placeholder="Enter your city">
                     </div>
                 </div>
-
                 <button type="submit" class="btn btn-gold">
                     Save Profile →
                 </button>
-
+                <button type="button" class="profile-logout-btn" id="profileLogoutBtn" hidden>Logout</button>
                 <p id="profileMessage" class="message"></p>
-
             </form>
         </div>
-
     </div>
 </section>
-
-
-<!-- BOOKING HISTORY SECTION -->
 <section class="section" id="bookingHistorySection">
-
     <div class="container">
-
         <div class="section-title">
             <p class="eyebrow dark">MY BOOKINGS</p>
             <h2>Booking <span>History</span></h2>
-            <p>View your previously saved booking estimates.</p>
+            <p>View your confirmed bookings and saved estimates.</p>
         </div>
-
         <div class="history-summary">
             <div>
-                <span>Total Saved Estimates</span>
+                <span>Total Bookings &amp; Estimates</span>
                 <h2 id="historyCount">0</h2>
             </div>
-
             <div>
                 <span>Latest Activity</span>
                 <h2 id="latestBooking">No Activity</h2>
             </div>
         </div>
-
         <div id="bookingHistoryList" class="booking-history-list">
-
             <div class="empty-history">
                 <h3>No Booking History Yet</h3>
-                <p>Your saved booking estimates will appear here.</p>
+                <p>Your confirmed bookings and saved estimates will appear here.</p>
                 <a href="#hotels" class="btn btn-gold">
                     Explore Hotels →
                 </a>
@@ -417,6 +505,68 @@
         </div>
     </div>
 </section>
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="section-title">
+                    <p class="eyebrow dark">GET IN TOUCH</p>
+                    <h2>Contact <span>Us</span></h2>
+                    <p>Have a question or suggestion? Send us a message and we will get back to you.</p>
+                </div>
+                <div class="contact-layout">
+                    <div class="contact-info">
+                        <h3>We'd Love to Hear From You</h3>
+                        <p>For any questions, feedback or suggestions about StayEase, reach out using the details below or fill in the contact form.</p>
+                        <div class="contact-detail">
+                            <span>✉</span>
+                            <div><h4>Email Support</h4><p>support@stayease-demo.com</p></div>
+                        </div>
+                        <div class="contact-detail">
+                            <span>☎</span>
+                            <div><h4>Phone</h4><p>+91 98765 43210</p></div>
+                        </div>
+                        <div class="contact-detail">
+                            <span>⌖</span>
+                            <div><h4>Office Address</h4><p>221B, Demo Street, Sample Nagar,<br>Ahmedabad, Gujarat 380001</p></div>
+                        </div>
+                        <div class="contact-detail">
+                            <span>◷</span>
+                            <div><h4>Support Hours</h4><p>Monday &ndash; Saturday, 9:00 AM &ndash; 6:00 PM</p></div>
+                        </div>
+                        <p class="contact-note">Contact details shown here are demo information.</p>
+                    </div>
+                    <form class="form-card contact-form" id="contactForm" novalidate>
+                        <h3>Send Us a Message</h3>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="contactName">Full Name</label>
+                                <input type="text" id="contactName" name="name" placeholder=" Enter your full name " autocomplete="name" maxlength="80" aria-describedby="contactNameError">
+                                <small class="field-error" id="contactNameError"></small>
+                            </div>
+                            <div class="input-group">
+                                <label for="contactEmail">Email Address</label>
+                                <input type="text" id="contactEmail" name="email" placeholder=" Enter your Email address " autocomplete="email" inputmode="email" maxlength="120" aria-describedby="contactEmailError">
+                                <small class="field-error" id="contactEmailError"></small>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="contactSubject">Subject</label>
+                            <input type="text" id="contactSubject" name="subject" placeholder=" Question about hotel booking" maxlength="120" aria-describedby="contactSubjectError">
+                            <small class="field-error" id="contactSubjectError"></small>
+                        </div>
+                        <div class="input-group">
+                            <label for="contactMessageInput">Message</label>
+                            <textarea id="contactMessageInput" name="message" rows="5" placeholder="Hello StayEase team, I would like to know more about room availability and cancellation policy." maxlength="1000" aria-describedby="contactMessageError"></textarea>
+                            <div class="field-meta">
+                                <small class="field-error" id="contactMessageError"></small>
+                                <small class="char-count" id="contactCharCount">0 / 1000</small>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-dark full">Send Message →</button>
+                        <p id="contactStatus" class="message" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
     </main>
     <footer class="footer">
         <div class="container footer-content">
@@ -426,5 +576,4 @@
         </div>
     </footer>
 </body>
-
 </html>
