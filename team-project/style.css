@@ -1,1029 +1,847 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", function () {
+        navLinks.classList.toggle("open");
+        const isOpen = navLinks.classList.contains("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            navLinks.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
+    });
+    document.addEventListener("click", function (event) {
+        if (!navLinks.contains(event.target) && !menuToggle.contains(event.target)) {
+            navLinks.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+    });
 }
-:root {
-    --black: #111111;
-    --gold: #d4af37;
-    --white: #ffffff;
-    --text: #262626;
+const contactForm = document.getElementById("contactForm");
+if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const name = document.getElementById("contactName").value.trim();
+        const email = document.getElementById("contactEmail").value.trim().toLowerCase();
+        const message = document.getElementById("contactMessageInput").value.trim();
+        const status = document.getElementById("contactStatus");
+        if (!name || !email || !message) {
+            status.textContent = "Please fill in all fields.";
+            return;
+        }
+        const contactData = {
+            name: name,
+            email: email,
+            message: message,
+            date: new Date().toISOString()
+        };
+        try {
+            const messages = JSON.parse(localStorage.getItem("stayease_messages") || "[]");
+            messages.push(contactData);
+            localStorage.setItem("stayease_messages", JSON.stringify(messages));
+            status.textContent = "Thank you! Your message has been saved successfully.";
+            contactForm.reset();
+        } catch (error) {
+            status.textContent = "Unable to save your message. Please try again.";
+        }
+    });
 }
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 82px;
+const currencies = {
+    INR: { symbol: "₹", locale: "en-IN" },
+    PKR: { symbol: "PKR ", locale: "en-PK" }
+};
+const facilityIcons = {
+    "Free Wi-Fi": "📶",
+    "Swimming Pool": "🏊",
+    "Free Parking": "🚗",
+    "Parking": "🚗",
+    "Restaurant": "🍽️",
+    "Air Conditioning": "❄️",
+    "Room Service": "🛎️",
+    "Spa": "💆",
+    "Garden": "🌿",
+    "Fitness Centre": "🏋️",
+    "Room Heater": "🔥",
+    "Valley View": "🏔️",
+    "Private Balcony": "🌅"
+};
+const defaultGallery = [
+    "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800",
+    "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800",
+    "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800"
+];
+const hotels = [
+    {
+        id: "azure",
+        name: "Azure Bay Resort",
+        city: "Goa",
+        country: "India",
+        location: "Goa, India",
+        rating: 4.9,
+        price: 6500,
+        currency: "INR",
+        description: "A relaxing coastal resort with ocean views, a swimming pool and spa facilities.",
+        images: ["https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200"].concat(defaultGallery),
+        facilities: ["Free Wi-Fi", "Swimming Pool", "Spa", "Restaurant", "Air Conditioning", "Room Service"],
+        rooms: [
+            { id: 401, name: "Standard Room", description: "Comfortable room with modern facilities.", price: 6500 },
+            { id: 402, name: "Deluxe Ocean View Room", description: "Spacious room with a relaxing ocean view.", price: 8500 },
+            { id: 403, name: "Luxury Suite", description: "Premium suite with extra space and spa access.", price: 12500 }
+        ]
+    },
+    {
+        id: "royal",
+        name: "The Royal Courtyard",
+        city: "Jaipur",
+        country: "India",
+        location: "Jaipur, India",
+        rating: 4.8,
+        price: 8200,
+        currency: "INR",
+        description: "A heritage-inspired stay with elegant rooms, dining and a peaceful garden.",
+        images: ["https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200"].concat(defaultGallery),
+        facilities: ["Free Wi-Fi", "Garden", "Free Parking", "Restaurant", "Air Conditioning", "Room Service"],
+        rooms: [
+            { id: 501, name: "Standard Room", description: "Elegant room with heritage-inspired interiors.", price: 8200 },
+            { id: 502, name: "Deluxe Room", description: "Spacious room with a view of the garden.", price: 10500 },
+            { id: 503, name: "Heritage Suite", description: "Luxury suite with royal decor and additional space.", price: 15500 }
+        ]
+    },
+    {
+        id: "serenity",
+        name: "Serenity Palm Retreat",
+        city: "Kerala",
+        country: "India",
+        location: "Kerala, India",
+        rating: 4.7,
+        price: 5400,
+        currency: "INR",
+        description: "A peaceful nature retreat with beautiful views, balconies and dining.",
+        images: ["https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1200"].concat(defaultGallery),
+        facilities: ["Free Wi-Fi", "Free Parking", "Restaurant", "Air Conditioning", "Room Service", "Private Balcony"],
+        rooms: [
+            { id: 601, name: "Standard Room", description: "Peaceful room with essential comforts.", price: 5400 },
+            { id: 602, name: "Deluxe Room", description: "Spacious room surrounded by nature views.", price: 7000 },
+            { id: 603, name: "Balcony Suite", description: "Premium suite with a private balcony.", price: 10500 }
+        ]
+    },
+    {
+        id: "himalayan",
+        name: "Himalayan Grand Resort",
+        city: "Manali",
+        country: "India",
+        location: "Manali, India",
+        rating: 4.8,
+        price: 7200,
+        currency: "INR",
+        description: "A beautiful mountain resort with scenic valley views, comfortable rooms and peaceful surroundings.",
+        images: ["https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=1200"].concat(defaultGallery),
+        facilities: ["Free Wi-Fi", "Free Parking", "Restaurant", "Room Heater", "Room Service", "Valley View"],
+        rooms: [
+            { id: 701, name: "Standard Room", description: "Cozy room with comfortable mountain-resort facilities.", price: 7200 },
+            { id: 702, name: "Deluxe Room", description: "Spacious room with scenic surroundings.", price: 9500 },
+            { id: 703, name: "Valley View Suite", description: "Luxury suite with panoramic valley views.", price: 14000 }
+        ]
+    },
+    {
+        id: "mumbai",
+        name: "The Mumbai Skyline",
+        city: "Mumbai",
+        country: "India",
+        location: "Mumbai, India",
+        rating: 4.9,
+        price: 9500,
+        currency: "INR",
+        description: "A luxury city hotel featuring elegant rooms, modern facilities and stunning city views.",
+        images: ["https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=1200"].concat(defaultGallery),
+        facilities: ["Free Wi-Fi", "Swimming Pool", "Fitness Centre", "Restaurant", "Air Conditioning", "Room Service"],
+        rooms: [
+            { id: 801, name: "Standard Room", description: "Modern room with essential city-hotel facilities.", price: 9500 },
+            { id: 802, name: "Deluxe Room", description: "Elegant room with extra amenities.", price: 12500 },
+            { id: 803, name: "Skyline Suite", description: "Luxury suite with stunning city views.", price: 18500 }
+        ]
+    },
+    {
+        id: "pearl",
+        name: "Pearl Continental Lahore",
+        city: "Lahore",
+        country: "Pakistan",
+        location: "Mall Road, Lahore, Pakistan",
+        rating: 4.5,
+        price: 15000,
+        currency: "PKR",
+        summary: "Experience luxury and comfort at Pearl Continental Lahore.",
+        description: "Experience luxury and comfort at Pearl Continental Lahore. Enjoy elegant rooms, excellent hospitality, delicious dining and modern facilities. It is an excellent choice for families and business travellers.",
+        images: [
+            "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200",
+            "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800",
+            "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800",
+            "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800"
+        ],
+        facilities: ["Free Wi-Fi", "Swimming Pool", "Free Parking", "Restaurant", "Air Conditioning", "Room Service"],
+        rooms: [
+            { id: 101, name: "Standard Room", description: "Comfortable room with modern facilities.", price: 15000 },
+            { id: 102, name: "Deluxe Room", description: "Spacious room with premium comfort.", price: 20000 },
+            { id: 103, name: "Executive Suite", description: "Luxury suite with additional space.", price: 30000 }
+        ]
+    },
+    {
+        id: "avari",
+        name: "Avari Hotel Lahore",
+        city: "Lahore",
+        country: "Pakistan",
+        location: "Mall Road, Lahore, Pakistan",
+        rating: 4.3,
+        price: 12000,
+        currency: "PKR",
+        summary: "Avari Hotel Lahore offers a relaxing experience with comfortable accommodation, beautiful interiors and quality dining.",
+        description: "Avari Hotel Lahore offers a relaxing experience with comfortable accommodation, beautiful interiors and quality dining. Enjoy convenient access to popular attractions and business areas.",
+        images: [
+            "https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=1200",
+            "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800",
+            "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800",
+            "https://images.unsplash.com/photo-1591088398332-8a7791972843?w=800"
+        ],
+        facilities: ["Free Wi-Fi", "Swimming Pool", "Parking", "Restaurant", "Air Conditioning", "Room Service"],
+        rooms: [
+            { id: 201, name: "Standard Room", description: "Simple and comfortable accommodation.", price: 12000 },
+            { id: 202, name: "Deluxe Room", description: "Elegant room with extra amenities.", price: 18000 },
+            { id: 203, name: "Luxury Suite", description: "Premium suite for a luxurious stay.", price: 25000 }
+        ]
+    },
+    {
+        id: "royal-swiss",
+        name: "Royal Swiss Lahore",
+        city: "Lahore",
+        country: "Pakistan",
+        location: "Airport Road, Lahore, Pakistan",
+        rating: 4.4,
+        price: 18000,
+        currency: "PKR",
+        summary: "Royal Swiss Lahore provides stylish accommodation, modern interiors and convenient services.",
+        description: "Royal Swiss Lahore provides stylish accommodation, modern interiors and convenient services. Enjoy a comfortable stay with quality hospitality and easy access to the airport.",
+        images: [
+            "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200",
+            "https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800",
+            "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800",
+            "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800"
+        ],
+        facilities: ["Free Wi-Fi", "Swimming Pool", "Free Parking", "Restaurant", "Air Conditioning", "Room Service"],
+        rooms: [
+            { id: 301, name: "Standard Room", description: "Modern room with essential facilities.", price: 18000 },
+            { id: 302, name: "Deluxe Room", description: "Spacious room with beautiful interiors.", price: 24000 },
+            { id: 303, name: "Premium Suite", description: "Premium accommodation and extra comfort.", price: 35000 }
+        ]
+    }
+];
+hotels.forEach(function (hotel) {
+    hotel.foodRatePerGuestNight = hotel.currency === "INR" ? 750 : 2500;
+    hotel.serviceRatePerRoomNight = hotel.currency === "INR" ? 500 : 1500;
+    hotel.taxRate = 0.05;
+});
+const motionAllowed = "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealObserver = motionAllowed ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 }) : null;
+function revealElements(elements, stagger) {
+    if (!revealObserver) return;
+    Array.from(elements).forEach(function (element, index) {
+        element.classList.add("reveal");
+        element.style.setProperty("--delay", stagger ? (index % 3) * 0.12 + "s" : "0s");
+        revealObserver.observe(element);
+    });
 }
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--text);
-    line-height: 1.6;
+const hotelSearch = document.getElementById("hotelSearch");
+const sortHotels = document.getElementById("sortHotels");
+const hotelGrid = document.getElementById("hotelGrid");
+const hotelMessage = document.getElementById("hotelMessage");
+const noResults = document.getElementById("noResults");
+const hotelDetails = document.getElementById("hotelDetails");
+const roomContainer = document.getElementById("roomContainer");
+let currentHotel = null;
+let selectedRoom = null;
+function formatPrice(price, currency) {
+    const info = currencies[currency];
+    return info.symbol + Number(price).toLocaleString(info.locale);
 }
-a {
-    text-decoration: none;
-    color: inherit;
+function createHotelCard(hotel) {
+    const tags = (hotel.facilities || []).slice(0, 3).map(function (facility) {
+        return `<span>${facility}</span>`;
+    }).join("");
+    return `
+        <div class="hotel-card" data-id="${hotel.id}">
+            <div class="hotel-image">
+                <img src="${hotel.images[0].replace("w=1200", "w=800")}" alt="${hotel.name}">
+                <span class="hotel-rating">★ ${hotel.rating}</span>
+                <span class="hotel-price-badge">${formatPrice(hotel.price, hotel.currency)} <small>/ night</small></span>
+            </div>
+            <div class="hotel-info">
+                <div class="hotel-meta">
+                    <span>${(hotel.city + ", " + hotel.country).toUpperCase()}</span>
+                    <span>${hotel.rooms ? hotel.rooms.length + " room types" : ""}</span>
+                </div>
+                <h3>${hotel.name}</h3>
+                <p>${hotel.summary || hotel.description}</p>
+                <div class="hotel-tags">${tags}</div>
+                <div class="hotel-actions">
+                    <button class="hotel-btn hotel-btn-dark details-btn" type="button">View Details</button>
+                    <button class="hotel-btn hotel-btn-gold book-btn" type="button">Book Now →</button>
+                </div>
+            </div>
+        </div>
+    `;
 }
-button {
-    font: inherit;
-    cursor: pointer;
+function comparePrice(a, b, direction) {
+    if (a.currency !== b.currency) {
+        return a.currency < b.currency ? -1 : 1;
+    }
+    return direction * (a.price - b.price);
 }
-.container {
-    width: min(1120px, 90%);
-    margin: auto;
+function displayHotels() {
+    if (!hotelGrid || !hotelSearch || !sortHotels) return;
+    const searchValue = hotelSearch.value.toLowerCase().trim();
+    const sortValue = sortHotels.value;
+    const filteredHotels = hotels.filter(function (hotel) {
+        return hotel.name.toLowerCase().includes(searchValue) ||
+            hotel.city.toLowerCase().includes(searchValue);
+    });
+    if (sortValue === "low") {
+        filteredHotels.sort(function (a, b) {
+            return comparePrice(a, b, 1);
+        });
+    }
+    if (sortValue === "high") {
+        filteredHotels.sort(function (a, b) {
+            return comparePrice(a, b, -1);
+        });
+    }
+    hotelGrid.innerHTML = filteredHotels.map(createHotelCard).join("");
+    revealElements(hotelGrid.querySelectorAll(".hotel-card"), true);
+    hotelMessage.textContent = filteredHotels.length + " hotels found.";
+    noResults.hidden = filteredHotels.length !== 0;
 }
-.header {
-    height: 74px;
-    background: white;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    border-bottom: 1px solid #eeeeee;
-}
-.navbar {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-.logo {
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: -1px;
-    color: var(--black);
-}
-.logo span {
-    color: #b18c25;
-}
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-size: 13px;
-    font-weight: 700;
-}
-.nav-links a {
-    transition: 0.3s;
-}
-.nav-links a:hover {
-    color: #a27d19;
-}
-.nav-account {
-    background: var(--black);
-    color: white !important;
-    padding: 10px 13px;
-}
-.nav-account:hover {
-    background: #b18c25;
-}
-.menu-toggle {
-    display: none;
-    border: none;
-    background: none;
-    font-size: 25px;
-    color: var(--black);
-}
-.hero {
-    height: 540px;
-    position: relative;
-    background-image: url("https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1800&q=85");
-    background-position: center;
-    background-size: cover;
-    display: flex;
-    align-items: center;
-    color: white;
-}
-.hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.24));
-}
-.hero-content {
-    position: relative;
-    z-index: 1;
-}
-.eyebrow {
-    font-size: 11px;
-    letter-spacing: 3px;
-    font-weight: bold;
-    color: var(--gold);
-    margin-bottom: 12px;
-}
-.hero h1 {
-    font-size: clamp(42px, 6vw, 68px);
-    line-height: 1.1;
-    margin-bottom: 18px;
-}
-.hero h1 span {
-    color: var(--gold);
-}
-.hero-description {
-    max-width: 480px;
-    color: #eeeeee;
-    margin-bottom: 25px;
-    font-size: 15px;
-}
-.btn {
-    border: none;
-    padding: 13px 19px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-.btn:hover {
-    transform: translateY(-3px);
-}
-.btn-gold {
-    background: var(--gold);
-    color: #111111;
-}
-.btn-gold:hover {
-    background: white;
-}
-.footer {
-    background: #111111;
-    color: #bbbbbb;
-    padding: 25px 0;
-}
-.footer-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    font-size: 12px;
-}
-.footer .logo {
-    color: white;
-}
-.footer a:hover {
-    color: var(--gold);
-}
-@media (max-width: 900px) {
-    .nav-links {
-        gap: 10px;
-        font-size: 11px;
+function saveBookingDraft() {
+    if (!currentHotel) return;
+    const draft = {
+        hotelId: currentHotel.id,
+        hotelName: currentHotel.name,
+        roomId: selectedRoom ? selectedRoom.id : null,
+        roomName: selectedRoom ? selectedRoom.name : null,
+        pricePerNight: selectedRoom ? selectedRoom.price : currentHotel.price,
+        currency: currentHotel.currency
+    };
+    try {
+        localStorage.setItem("selectedHotelId", currentHotel.id);
+        localStorage.setItem("selectedRoomId", draft.roomId === null ? "" : draft.roomId);
+        localStorage.setItem("bookingDraft", JSON.stringify(draft));
+    } catch (error) {
+        return;
     }
 }
-@media (max-width: 650px) {
-    html {
-        scroll-padding-top: 68px;
+function displayFacilities(hotel) {
+    const facilitiesContainer = document.getElementById("facilities");
+    if (!facilitiesContainer) return;
+    facilitiesContainer.innerHTML = "";
+    hotel.facilities.forEach(function (facility) {
+        const div = document.createElement("div");
+        div.className = "facility";
+        div.innerHTML = `
+            <span>${facilityIcons[facility] || "✓"}</span>
+            <p>${facility}</p>
+        `;
+        facilitiesContainer.appendChild(div);
+    });
+}
+function displayRooms(hotel) {
+    if (!roomContainer) return;
+    roomContainer.innerHTML = "";
+    hotel.rooms.forEach(function (room) {
+        const roomCard = document.createElement("div");
+        roomCard.className = "room-card";
+        roomCard.id = "room-" + room.id;
+        roomCard.innerHTML = `
+            <div class="room-info">
+                <h3>${room.name}</h3>
+                <p>${room.description}</p>
+            </div>
+            <div class="room-price">
+                <strong>${formatPrice(room.price, hotel.currency)}</strong>
+                <small>per night</small>
+                <button class="select-room-btn" type="button" data-room-id="${room.id}">Select Room</button>
+            </div>
+        `;
+        roomContainer.appendChild(roomCard);
+    });
+}
+function selectRoom(roomId) {
+    if (!currentHotel || !currentHotel.rooms) return;
+    selectedRoom = currentHotel.rooms.find(function (room) {
+        return room.id === roomId;
+    });
+    if (!selectedRoom) return;
+    roomContainer.querySelectorAll(".room-card").forEach(function (card) {
+        card.classList.remove("selected");
+    });
+    const selectedCard = document.getElementById("room-" + roomId);
+    if (selectedCard) selectedCard.classList.add("selected");
+    document.getElementById("selectedRoomName").textContent = selectedRoom.name;
+    document.getElementById("selectedRoomPrice").textContent =
+        formatPrice(selectedRoom.price, currentHotel.currency);
+    const calculator = document.getElementById("expenditureCalculator");
+    if (calculator) {
+        calculator.hidden = false;
+        document.getElementById("expenseHotelName").textContent = currentHotel.name;
+        document.getElementById("expenseRoomName").textContent = selectedRoom.name;
+        document.getElementById("expenseRoomPrice").textContent =
+            formatPrice(selectedRoom.price, currentHotel.currency);
+        document.getElementById("expenseBookingMessage").textContent = "";
+        calculateExpenditure();
     }
-    .header {
-        height: 66px;
+    saveBookingDraft();
+}
+function openDetails(hotelId) {
+    const hotel = hotels.find(function (item) {
+        return item.id === hotelId;
+    });
+    if (!hotel || !hotelDetails) return;
+    currentHotel = hotel;
+    selectedRoom = null;
+    document.getElementById("hotelName").textContent = hotel.name;
+    document.getElementById("hotelLocation").textContent = "📍 " + hotel.location;
+    document.getElementById("hotelRating").textContent = hotel.rating;
+    document.getElementById("startingPrice").textContent =
+        formatPrice(hotel.price, hotel.currency);
+    document.getElementById("hotelDescription").textContent = hotel.description;
+    document.getElementById("mainImage").src = hotel.images[0];
+    document.getElementById("sideImage1").src = hotel.images[1];
+    document.getElementById("sideImage2").src = hotel.images[2];
+    document.getElementById("sideImage3").src = hotel.images[3];
+    document.getElementById("facilitiesCard").hidden = !hotel.facilities;
+    document.getElementById("roomsCard").hidden = !hotel.rooms;
+    document.getElementById("selectedRoomBlock").hidden = !hotel.rooms;
+    if (hotel.facilities) displayFacilities(hotel);
+    const expenditureCalculator = document.getElementById("expenditureCalculator");
+    if (expenditureCalculator) expenditureCalculator.hidden = true;
+    document.getElementById("expenseBookingMessage").textContent = "";
+    guestCountInput.value = 1;
+    nightCountInput.value = 1;
+    document.getElementById("selectedRoomName").textContent = "Select a room";
+    document.getElementById("selectedRoomPrice").textContent = "-";
+    if (hotel.rooms) {
+        displayRooms(hotel);
+    } else {
+        document.getElementById("selectedRoomPrice").textContent =
+            formatPrice(hotel.price, hotel.currency);
     }
-    .menu-toggle {
-        display: block;
+    document.body.classList.add("details-open");
+    window.scrollTo({ top: 0, behavior: "instant" });
+}
+function closeDetails() {
+    document.body.classList.remove("details-open");
+    currentHotel = null;
+    selectedRoom = null;
+}
+if (hotelSearch) {
+    hotelSearch.addEventListener("input", displayHotels);
+}
+if (sortHotels) {
+    sortHotels.addEventListener("change", displayHotels);
+}
+if (hotelGrid) {
+    hotelGrid.addEventListener("click", function (event) {
+        const card = event.target.closest(".hotel-card");
+        if (!card) return;
+        const hotel = hotels.find(function (item) {
+            return item.id === card.dataset.id;
+        });
+        if (!hotel) return;
+        if (event.target.closest(".details-btn") || event.target.closest(".book-btn")) {
+            openDetails(hotel.id);
+            if (event.target.closest(".book-btn")) {
+                document.getElementById("roomsCard").scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+        }
+    });
+}
+if (roomContainer) {
+    roomContainer.addEventListener("click", function (event) {
+        const button = event.target.closest(".select-room-btn");
+        if (button) {
+            selectRoom(Number(button.dataset.roomId));
+        }
+    });
+}
+function openAuth() {
+    closeDetails();
+    document.body.classList.add("auth-open");
+    window.scrollTo({ top: 0, behavior: "instant" });
+}
+function closeAuth() {
+    document.body.classList.remove("auth-open");
+}
+document.addEventListener("click", function (event) {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || link.closest("#login")) return;
+    closeDetails();
+    closeAuth();
+    if (link.getAttribute("href") === "#login") openAuth();
+});
+const guestCountInput = document.getElementById("guestCount");
+const nightCountInput = document.getElementById("nightCount");
+const expenseBookNow = document.getElementById("expenseBookNow");
+let latestExpenditure = null;
+function calculateExpenditure() {
+    if (!currentHotel || !selectedRoom || !guestCountInput || !nightCountInput) {
+        return;
     }
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 66px;
-        left: 0;
-        right: 0;
-        background: white;
-        padding: 14px 5%;
-        box-shadow: 0 10px 20px #0002;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
+    const guests = Number(guestCountInput.value);
+    const nights = Number(nightCountInput.value);
+    const message = document.getElementById("expenseBookingMessage");
+    if (
+        !Number.isInteger(guests) || guests < 1 || guests > 20 ||
+        !Number.isInteger(nights) || nights < 1 || nights > 30
+    ) {
+        latestExpenditure = null;
+        message.textContent = "Please enter 1–20 guests and 1–30 nights using whole numbers.";
+        return;
     }
-    .nav-links.open {
-        display: flex;
+    message.textContent = "";
+    const rooms = Math.ceil(guests / 2);
+    const roomTotal = selectedRoom.price * rooms * nights;
+    const foodTotal = currentHotel.foodRatePerGuestNight * guests * nights;
+    const serviceTotal = currentHotel.serviceRatePerRoomNight * rooms * nights;
+    const subtotal = roomTotal + foodTotal + serviceTotal;
+    const taxTotal = subtotal * currentHotel.taxRate;
+    const grandTotal = subtotal + taxTotal;
+    document.getElementById("requiredRooms").textContent = rooms;
+    document.getElementById("foodLabel").textContent =
+        "Food (" + formatPrice(currentHotel.foodRatePerGuestNight, currentHotel.currency) +
+        " / guest / night)";
+    document.getElementById("serviceLabel").textContent =
+        "Service (" + formatPrice(currentHotel.serviceRatePerRoomNight, currentHotel.currency) +
+        " / room / night)";
+    document.getElementById("roomTotal").textContent =
+        formatPrice(roomTotal, currentHotel.currency);
+    document.getElementById("foodTotal").textContent =
+        formatPrice(foodTotal, currentHotel.currency);
+    document.getElementById("serviceTotal").textContent =
+        formatPrice(serviceTotal, currentHotel.currency);
+    document.getElementById("taxTotal").textContent =
+        formatPrice(taxTotal, currentHotel.currency);
+    document.getElementById("grandTotal").textContent =
+        formatPrice(grandTotal, currentHotel.currency);
+    latestExpenditure = {
+        hotelId: currentHotel.id,
+        hotelName: currentHotel.name,
+        roomId: selectedRoom.id,
+        roomName: selectedRoom.name,
+        currency: currentHotel.currency,
+        guests: guests,
+        nights: nights,
+        roomsRequired: rooms,
+        roomCharges: roomTotal,
+        foodExpenses: foodTotal,
+        serviceCharges: serviceTotal,
+        taxes: taxTotal,
+        taxRate: currentHotel.taxRate,
+        foodRatePerGuestNight: currentHotel.foodRatePerGuestNight,
+        serviceRatePerRoomNight: currentHotel.serviceRatePerRoomNight,
+        grandTotal: grandTotal
+    };
+}
+if (guestCountInput) {
+    guestCountInput.addEventListener("input", calculateExpenditure);
+}
+if (nightCountInput) {
+    nightCountInput.addEventListener("input", calculateExpenditure);
+}
+if (expenseBookNow) {
+    expenseBookNow.addEventListener("click", function () {
+        if (!currentHotel || !selectedRoom) {
+            document.getElementById("expenseBookingMessage").textContent =
+                "Please select a room first.";
+            return;
+        }
+        calculateExpenditure();
+        if (!latestExpenditure) return;
+        try {
+            localStorage.setItem(
+                "stayease_expenditure",
+                JSON.stringify({
+                    ...latestExpenditure,
+                    savedAt: new Date().toISOString(),
+                    status: "Demo estimate only"
+                })
+            );
+            document.getElementById("expenseBookingMessage").textContent =
+                "Your estimate has been saved in this browser. This is not a confirmed booking.";
+        } catch (error) {
+            document.getElementById("expenseBookingMessage").textContent =
+                "Unable to save the estimate in this browser.";
+        }
+    });
+}
+const authBox = document.getElementById("authBox");
+const signupLink = document.getElementById("signupLink");
+const loginLink = document.getElementById("loginLink");
+const signUpButton = document.getElementById("signUpButton");
+const signInButton = document.getElementById("signInButton");
+const signupForm = document.getElementById("signupForm");
+const loginForm = document.getElementById("loginForm");
+signupLink.addEventListener("click", function (event) {
+    event.preventDefault();
+    authBox.classList.add("active");
+});
+signUpButton.addEventListener("click", function () {
+    authBox.classList.add("active");
+});
+loginLink.addEventListener("click", function (event) {
+    event.preventDefault();
+    authBox.classList.remove("active");
+});
+signInButton.addEventListener("click", function () {
+    authBox.classList.remove("active");
+});
+signupForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const password = document.getElementById("signupPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
+    if (password !== confirm) {
+        alert("Passwords do not match!");
+        return;
     }
-    .nav-links a {
-        padding: 10px;
+    alert("Registration form validated successfully!");
+});
+loginForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    alert("Login form submitted! Authentication needs a backend.");
+});
+if (window.location.hash === "#login") openAuth();
+const siteHeader = document.querySelector(".header");
+const scrollProgress = document.getElementById("scrollProgress");
+let scrollTicking = false;
+function updateScrollEffects() {
+    const scrollTop = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (siteHeader) siteHeader.classList.toggle("scrolled", scrollTop > 20);
+    if (scrollProgress) {
+        scrollProgress.style.transform = "scaleX(" + (maxScroll > 0 ? Math.min(scrollTop / maxScroll, 1) : 0) + ")";
     }
-    .nav-account {
-        text-align: center;
-        margin-top: 7px;
+    scrollTicking = false;
+}
+window.addEventListener("scroll", function () {
+    if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(updateScrollEffects);
     }
-    .hero {
-        height: 470px;
-        background-position: 60% center;
-    }
-    .hero h1 {
-        font-size: 46px;
-    }
-    .hero-description {
-        font-size: 13px;
-    }
-    .footer-content {
-        flex-direction: column;
-        text-align: center;
-    }
-}
-.section {
-    padding: 75px 7%;
-}
-.section.soft {
-    background: #f8f6f1;
-}
-#about,
-#contact {
-    border-top: 1px solid var(--gold);
-}
-#contact {
-    background: #f8f6f1;
-}
-.section-title {
-    text-align: center;
-    margin-bottom: 45px;
-}
-.eyebrow.dark {
-    color: #a58320;
-}
-.section-title h2 {
-    font-family: Georgia, serif;
-    font-size: 38px;
-    margin-bottom: 12px;
-    color: #222;
-}
-.section-title h2 span {
-    color: #b18c25;
-}
-.section-title > p:last-child {
-    color: #777;
-    font-size: 14px;
-}
-.about-content {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 45px;
-    align-items: center;
-}
-.about-text h3,
-.contact-info > h3 {
-    font-family: Georgia, serif;
-    font-size: 27px;
-    margin-bottom: 18px;
-    color: #222;
-}
-.about-text p,
-.contact-info > p {
-    color: #777;
-    font-size: 14px;
-    line-height: 1.9;
-    margin-bottom: 15px;
-}
-.about-features {
-    display: grid;
-    gap: 15px;
-}
-.feature-card {
-    background: white;
-    border: 1px solid #eee;
-    border-radius: 8px;
-    padding: 22px;
-    transition: 0.3s;
-}
-.feature-card:hover {
-    transform: translateY(-4px);
-    border-color: #c5a34c;
-    box-shadow: 0 8px 20px #0000000c;
-}
-.feature-card span {
-    color: #b18c25;
-    font-size: 12px;
-    font-weight: bold;
-}
-.feature-card h4 {
-    font-family: Georgia, serif;
-    font-size: 18px;
-    margin: 8px 0;
-}
-.feature-card p {
-    font-size: 13px;
-    color: #777;
-}
-.contact-layout {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 50px;
-    align-items: start;
-}
-.contact-info {
-    padding: 15px 5px;
-}
-.contact-detail {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin: 25px 0;
-}
-.contact-detail > span {
-    width: 45px;
-    height: 45px;
-    flex-shrink: 0;
-    background: #f4efdf;
-    color: #a58320;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 21px;
-    border-radius: 6px;
-}
-.contact-detail h4 {
-    font-size: 14px;
-    margin-bottom: 5px;
-}
-.contact-detail p {
-    font-size: 12px;
-    color: #777;
-}
-.form-card {
-    background: white;
-    padding: 30px;
-    border-radius: 10px;
-    border: 1px solid #eee;
-    box-shadow: 0 8px 30px #0000000a;
-}
-.form-card h3 {
-    font-family: Georgia, serif;
-    font-size: 23px;
-    margin-bottom: 25px;
-}
-.input-group {
-    margin-bottom: 18px;
-}
-.input-group label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-.input-group input,
-.input-group textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    outline: none;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-}
-.input-group input:focus,
-.input-group textarea:focus {
-    border-color: #b18c25;
-}
-.contact-form textarea {
-    resize: vertical;
-    min-height: 120px;
-}
-.btn-dark {
-    background: #252525;
-    color: white;
-    border-radius: 5px;
-}
-.btn-dark:hover {
-    background: #a58320;
-}
-.full {
-    width: 100%;
-}
-.message {
-    margin-top: 15px;
-    font-size: 13px;
-    color: #287a43;
-}
-@media (max-width: 650px) {
-    .section {
-        padding: 50px 6%;
-    }
-    .section-title h2 {
-        font-size: 30px;
-    }
-    .about-content,
-    .contact-layout {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-    .about-text h3,
-    .contact-info > h3 {
-        font-size: 23px;
-    }
-    .form-card {
-        padding: 22px;
-    }
-}
-#hotels .hotel-filters {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-#hotels .hotel-filters input,
-#hotels .hotel-filters select {
-    padding: 14px 16px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background: #fff;
-    font-size: 14px;
-    outline: none;
-}
-#hotels .hotel-filters input {
-    flex: 1;
-    min-width: 0;
-}
-#hotels .hotel-filters select {
-    width: 220px;
-    cursor: pointer;
-}
-#hotels .hotel-filters input:focus,
-#hotels .hotel-filters select:focus {
-    border-color: #b18a49;
-}
-.hotel-message {
-    color: #777;
-    font-size: 14px;
-    margin-bottom: 20px;
-}
-.hotel-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-}
-.hotel-card {
-    background: #fff;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, .06);
-    transition: .3s;
-}
-.hotel-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, .12);
-}
-.hotel-card img {
-    width: 100%;
-    height: 230px;
-    object-fit: cover;
-    display: block;
-}
-.hotel-info {
-    padding: 22px;
-}
-.hotel-meta {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 15px;
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-.hotel-meta span {
-    color: #888;
-}
-.hotel-meta b {
-    color: #b18a49;
-}
-.hotel-info h3 {
-    font-size: 21px;
-    margin-bottom: 12px;
-}
-.hotel-info p {
-    color: #777;
-    font-size: 14px;
-    line-height: 1.7;
-    min-height: 70px;
-}
-.hotel-price {
-    font-size: 23px;
-    font-weight: 700;
-    color: #a17b3b;
-    margin: 20px 0;
-}
-.hotel-price small {
-    font-size: 12px;
-    color: #888;
-    font-weight: 400;
-}
-.hotel-btn {
-    width: 100%;
-    padding: 13px;
-    border: 0;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    margin-top: 10px;
-    transition: .3s;
-}
-.hotel-btn-dark {
-    background: #252525;
-    color: #fff;
-}
-.hotel-btn-dark:hover {
-    background: #444;
-}
-.hotel-btn-gold {
-    background: #b18a49;
-    color: #fff;
-}
-.hotel-btn-gold:hover {
-    background: #957039;
-}
-.hotel-no-results {
-    text-align: center;
-    padding: 35px;
-    color: #777;
-    background: #fff;
-    border-radius: 10px;
-    margin-top: 20px;
-}
-#hotelDetails {
-    display: none;
-    font-family: 'Poppins', Arial, Helvetica, sans-serif;
-    background: #f5f7fa;
-    color: #253247;
-    padding-bottom: 20px;
-}
-body.details-open #hotelDetails {
-    display: flow-root;
-}
-body.details-open main > section:not(#hotelDetails) {
-    display: none;
-}
-#hotelDetails .breadcrumb {
-    margin: 30px 0 20px;
-    font-size: 13px;
-    color: #7b8795;
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-#hotelDetails .breadcrumb a:hover {
-    color: #d6a85f;
-}
-#hotelDetails .hotel-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 25px;
-}
-#hotelDetails .tag {
-    display: inline-block;
-    background: #fff0d7;
-    color: #a87524;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 6px 12px;
-    border-radius: 20px;
-    margin-bottom: 10px;
-}
-#hotelDetails .hotel-heading h1 {
-    font-size: 30px;
-    color: #142b4a;
-    margin-bottom: 5px;
-}
-#hotelDetails .location {
-    color: #718096;
-    font-size: 14px;
-}
-#hotelDetails .rating {
-    margin-top: 10px;
-    font-size: 13px;
-}
-#hotelDetails .star {
-    color: #e6a83c;
-    font-size: 18px;
-}
-#hotelDetails .heading-price {
-    text-align: right;
-}
-#hotelDetails .heading-price span,
-#hotelDetails .heading-price small {
-    color: #7b8795;
-    font-size: 12px;
-}
-#hotelDetails .heading-price h2 {
-    color: #142b4a;
-    font-size: 23px;
-}
-#hotelDetails .gallery {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 12px;
-    height: 390px;
-    margin-bottom: 35px;
-}
-#hotelDetails .main-image,
-#hotelDetails .side-images img {
-    overflow: hidden;
-    border-radius: 12px;
-}
-#hotelDetails .main-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-#hotelDetails .side-images {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    gap: 12px;
-}
-#hotelDetails .side-images img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: 0.3s;
-}
-#hotelDetails .side-images img:hover,
-#hotelDetails .main-image img:hover {
-    filter: brightness(0.9);
-}
-#hotelDetails .details-layout {
-    display: grid;
-    grid-template-columns: 1fr 340px;
-    gap: 25px;
-    align-items: start;
-}
-#hotelDetails .hotel-content {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-}
-#hotelDetails .content-card {
-    background: white;
-    padding: 27px;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px rgba(20, 43, 74, 0.05);
-}
-#hotelDetails .content-card h2 {
-    color: #142b4a;
-    font-size: 21px;
-    margin-bottom: 15px;
-}
-#hotelDetails .content-card > p {
-    color: #6b7787;
-    font-size: 14px;
-}
-#hotelDetails .facilities {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-#hotelDetails .facility {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-#hotelDetails .facility span {
-    background: #f0f4f8;
-    padding: 10px;
-    border-radius: 8px;
-    font-size: 20px;
-}
-#hotelDetails .facility p {
-    font-size: 13px;
-    color: #536174;
-}
-#hotelDetails .section-subtitle {
-    margin-top: -8px;
-    margin-bottom: 20px;
-}
-#hotelDetails .room-container {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-#hotelDetails .room-card {
-    border: 1px solid #e3e8ef;
-    border-radius: 10px;
-    padding: 17px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    transition: 0.3s;
-}
-#hotelDetails .room-card:hover {
-    border-color: #d6a85f;
-    background: #fffdf9;
-}
-#hotelDetails .room-card.selected {
-    border: 2px solid #d6a85f;
-    background: #fffaf0;
-}
-#hotelDetails .room-info h3 {
-    color: #142b4a;
-    font-size: 15px;
-}
-#hotelDetails .room-info p {
-    font-size: 12px;
-    color: #788494;
-    margin-top: 5px;
-}
-#hotelDetails .room-price {
-    text-align: right;
-    min-width: 125px;
-}
-#hotelDetails .room-price strong {
-    display: block;
-    color: #142b4a;
-    font-size: 15px;
-}
-#hotelDetails .room-price small {
-    color: #8993a0;
-}
-#hotelDetails .select-room-btn {
-    margin-top: 8px;
-    padding: 8px 13px;
-    background: #142b4a;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 11px;
-    font-family: inherit;
-}
-#hotelDetails .select-room-btn:hover {
-    background: #d6a85f;
-    color: #142b4a;
-}
-#hotelDetails .booking-sidebar {
-    position: sticky;
-    top: 100px;
-}
-#hotelDetails .booking-card {
-    background: white;
-    border-radius: 12px;
-    padding: 25px;
-    box-shadow: 0 5px 25px rgba(20, 43, 74, 0.08);
-}
-#hotelDetails .availability {
-    color: #1a9c65;
-    font-size: 12px;
-    font-weight: 600;
-}
-#hotelDetails .booking-card h2 {
-    color: #142b4a;
-    font-size: 21px;
-    margin: 15px 0 8px;
-}
-#hotelDetails .booking-card > p {
-    color: #7b8795;
-    font-size: 13px;
-}
-#hotelDetails .selected-room,
-#hotelDetails .price-display {
-    border-bottom: 1px solid #e8edf2;
-    padding: 17px 0;
-}
-#hotelDetails .selected-room span,
-#hotelDetails .price-display span {
-    display: block;
-    color: #8993a0;
-    font-size: 12px;
-}
-#hotelDetails .selected-room strong {
-    display: block;
-    margin-top: 5px;
-    color: #142b4a;
-}
-#hotelDetails .price-display h2 {
-    margin: 5px 0 0;
-    font-size: 23px;
-}
-#hotelDetails .book-btn {
-    width: 100%;
-    padding: 14px;
-    background: #d6a85f;
-    color: #142b4a;
-    border: none;
-    border-radius: 8px;
-    margin-top: 20px;
-    font-size: 15px;
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    transition: 0.3s;
-}
-#hotelDetails .book-btn:hover {
-    background: #142b4a;
-    color: white;
-    transform: translateY(-2px);
-}
-#hotelDetails .secure-text {
-    text-align: center;
-    margin-top: 15px;
-    font-size: 11px !important;
-    color: #1a9c65 !important;
-}
-#hotelDetails .information {
-    margin: 25px 0 40px;
-}
-#hotelDetails .info-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-#hotelDetails .info-grid h3 {
-    font-size: 14px;
-    color: #142b4a;
-}
-#hotelDetails .info-grid p {
-    font-size: 13px;
-    color: #788494;
-}
-@media (max-width: 900px) {
-    #hotelDetails .details-layout {
-        grid-template-columns: 1fr;
-    }
-    #hotelDetails .booking-sidebar {
-        position: static;
-    }
-    #hotelDetails .gallery {
-        height: 320px;
-    }
-}
-@media (max-width: 600px) {
-    #hotelDetails .hotel-heading {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    #hotelDetails .hotel-heading h1 {
-        font-size: 23px;
-    }
-    #hotelDetails .heading-price {
-        text-align: left;
-    }
-    #hotelDetails .gallery {
-        grid-template-columns: 1fr;
-        height: auto;
-    }
-    #hotelDetails .main-image {
-        height: 250px;
-    }
-    #hotelDetails .side-images {
-        height: 150px;
-    }
-    #hotelDetails .facilities {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    #hotelDetails .content-card {
-        padding: 18px;
-    }
-    #hotelDetails .room-card {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    #hotelDetails .room-price {
-        text-align: left;
-    }
-    #hotelDetails .info-grid {
-        grid-template-columns: 1fr;
-    }
-}
-@media (max-width: 900px) {
-    .hotel-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-@media (max-width: 600px) {
-    #hotels .hotel-filters {
-        flex-direction: column;
-    }
-    #hotels .hotel-filters select {
-        width: 100%;
-    }
-    .hotel-grid {
-        grid-template-columns: 1fr;
-    }
-    .hotel-card img {
-        height: 220px;
-    }
+}, { passive: true });
+window.addEventListener("resize", updateScrollEffects);
+updateScrollEffects();
+revealElements(document.querySelectorAll(".section-title"), false);
+revealElements(document.querySelectorAll(".hotel-filters"), false);
+revealElements(document.querySelectorAll(".about-text"), false);
+revealElements(document.querySelectorAll(".feature-card"), true);
+revealElements(document.querySelectorAll(".contact-info"), false);
+revealElements(document.querySelectorAll(".contact-form"), false);
+displayHotels();
+
+const profileForm = document.getElementById("profileForm");
+
+const profileName = document.getElementById("profileName");
+const profileEmail = document.getElementById("profileEmail");
+const profilePhone = document.getElementById("profilePhone");
+const profileCity = document.getElementById("profileCity");
+
+function updateProfileDisplay(profile) {
+    const name = profile ? profile.name : "";
+    document.getElementById("profileDisplayName").textContent =
+        name || "Your Profile";
+
+    document.getElementById("profileAvatar").textContent =
+        name ? name.charAt(0).toUpperCase() : "U";
 }
 
-/* Hotel expenditure calculator */
-.expenditure-card[hidden] {
-    display: none !important;
-}
-.expenditure-card {
-    margin-top: 24px;
-    border-top: 4px solid var(--gold);
-}
-.expenditure-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 22px;
-}
-.expenditure-heading .eyebrow {
-    margin-bottom: 7px;
-}
-.expenditure-heading h2 {
-    margin-bottom: 5px;
-}
-.expense-selection {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    margin: 20px 0;
-}
-.expense-selection .input-group {
-    margin: 0;
-}
-.expense-selection input {
-    width: 100%;
-    min-height: 45px;
-    padding: 10px 12px;
-    border: 1px solid #dedede;
-    border-radius: 5px;
-    font: inherit;
-}
-.expense-room-summary {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    padding: 17px;
-    background: #f8f6f1;
-    border-radius: 6px;
-}
-.expense-room-summary div {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-}
-.expense-room-summary span,
-.expense-line span {
-    color: #777;
-    font-size: 13px;
-}
-.expense-room-summary strong {
-    color: var(--black);
-    overflow-wrap: anywhere;
-}
-.expense-breakdown {
-    margin-top: 23px;
-}
-.expense-breakdown h3 {
-    margin-bottom: 10px;
-    font-family: Georgia, serif;
-    font-size: 21px;
-}
-.expense-line {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    padding: 12px 0;
-    border-bottom: 1px solid #eeeeee;
-}
-.expense-line strong {
-    text-align: right;
-    white-space: nowrap;
-}
-.grand-total-line {
-    margin-top: 5px;
-    padding: 16px 14px;
-    background: #f8f6f1;
-    border: 0;
-    border-left: 4px solid var(--gold);
-}
-.grand-total-line span,
-.grand-total-line strong {
-    color: var(--black);
-    font-size: 17px;
-    font-weight: 800;
-}
-.expense-book-btn {
-    width: 100%;
-    margin-top: 20px;
-}
-#expenseBookingMessage {
-    margin-top: 10px;
-}
-@media (max-width: 600px) {
-    .expense-selection,
-    .expense-room-summary {
-        grid-template-columns: 1fr;
-    }
-    .expense-line {
-        font-size: 13px;
-    }
-    .grand-total-line span,
-    .grand-total-line strong {
-        font-size: 15px;
-    }
+function loadProfile() {
+    const profile = JSON.parse(
+        localStorage.getItem("stayease_profile") || "null"
+    );
 }
 
-/* Calculator note and keyboard focus */
-.expense-note {
-    margin: 14px 0 4px;
-    padding: 11px 13px;
-    border-left: 3px solid var(--gold);
-    background: #fbf9f4;
-    color: #716b60;
-    font-size: 12px;
-    line-height: 1.6;
+if (profileForm) {
+    profileForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+        const profile = {
+            name: profileName.value.trim(),
+            email: profileEmail.value.trim(),
+            phone: profilePhone.value.trim(),
+            city: profileCity.value.trim()
+        };
+
+        try {
+            localStorage.setItem(
+                "stayease_profile",
+                JSON.stringify(profile)
+            );
+            profileForm.reset();
+            updateProfileDisplay(profile);
+
+            document.getElementById("profileMessage").textContent =
+                "Profile saved successfully!";
+
+        } catch (error) {
+            document.getElementById("profileMessage").textContent =
+                "Unable to save your profile.";
+        }
+
+    });
+
 }
-.expense-selection input:focus-visible,
-.expense-book-btn:focus-visible {
-    outline: 3px solid rgba(177, 138, 73, 0.35);
-    outline-offset: 2px;
+loadProfile();
+
+const bookingHistoryList =
+    document.getElementById("bookingHistoryList");
+
+function displayBookingHistory() {
+    if (!bookingHistoryList) return;
+    const bookings = JSON.parse(
+        localStorage.getItem("stayease_history") || "[]"
+    );
+    document.getElementById("historyCount").textContent =
+        bookings.length;
+    if (bookings.length === 0) {
+        document.getElementById("latestBooking").textContent =
+            "No Activity";
+        bookingHistoryList.innerHTML = `
+            <div class="empty-history">
+                <h3>No Booking History Yet</h3>
+                <p>Your saved booking estimates will appear here.</p>
+                <a href="#hotels" class="btn btn-gold">
+                    Explore Hotels →
+                </a>
+            </div>
+        `;
+        return;
+    }
+    document.getElementById("latestBooking").textContent =
+        new Date(bookings[0].savedAt).toLocaleDateString();
+
+    bookingHistoryList.innerHTML = bookings.map(function(booking) {
+        return `
+            <div class="history-card">
+
+                <div class="history-card-header">
+                    <h3>${booking.hotelName}</h3>
+
+                    <span class="history-status">
+                        Estimate Only
+                    </span>
+                </div>
+
+                <div class="history-details">
+
+                    <div class="history-detail">
+                        <span>Room Type</span>
+                        <strong>${booking.roomName}</strong>
+                    </div>
+
+                    <div class="history-detail">
+                        <span>Guests</span>
+                        <strong>${booking.guests}</strong>
+                    </div>
+
+                    <div class="history-detail">
+                        <span>Nights</span>
+                        <strong>${booking.nights}</strong>
+                    </div>
+
+                    <div class="history-detail">
+                        <span>Rooms Required</span>
+                        <strong>${booking.roomsRequired}</strong>
+                    </div>
+
+                    <div class="history-detail">
+                        <span>Booking Date</span>
+                        <strong>
+                            ${new Date(booking.savedAt).toLocaleDateString()}
+                        </strong>
+                    </div>
+
+                    <div class="history-detail">
+                        <span>Hotel Currency</span>
+                        <strong>${booking.currency}</strong>
+                    </div>
+
+                </div>
+
+                <div class="history-total">
+                    <span>Estimated Total</span>
+
+                    <strong>
+                        ${formatPrice(booking.grandTotal, booking.currency)}
+                    </strong>
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
 }
+
+if (expenseBookNow) {
+    expenseBookNow.addEventListener("click", function() {
+        if (!currentHotel || !selectedRoom) {
+            document.getElementById("expenseBookingMessage").textContent =
+                "Please select a room first.";
+            return;
+        }
+        calculateExpenditure();
+        if (!latestExpenditure) return;
+        try {
+
+            const booking = {
+                ...latestExpenditure,
+                savedAt: new Date().toISOString(),
+                status: "Demo estimate only"
+            };
+
+            localStorage.setItem(
+                "stayease_expenditure",
+                JSON.stringify(booking)
+            );
+
+            const bookings = JSON.parse(
+                localStorage.getItem("stayease_history") || "[]"
+            );
+            bookings.unshift(booking);
+
+            localStorage.setItem(
+                "stayease_history",
+                JSON.stringify(bookings)
+            );
+
+            guestCountInput.value = "";
+            nightCountInput.value = "";
+
+            latestExpenditure = null;
+
+            document.getElementById("expenseBookingMessage").textContent =
+                "Your estimate has been saved successfully!";
+
+            displayBookingHistory();
+        } catch (error) {
+            document.getElementById("expenseBookingMessage").textContent =
+                "Unable to save your estimate.";
+        }
+    });
+}
+displayBookingHistory();
