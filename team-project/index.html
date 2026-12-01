@@ -7,10 +7,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <header class="header">
         <nav class="navbar container">
             <a class="logo" href="#home">Stay<span>Ease.</span></a>
@@ -22,11 +24,12 @@
             <a href="#hotels">Estimate Cost</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
+            <a href="#profileSection">My Profile</a>
+            <a href="#bookingHistorySection">Booking History</a>
             <a class="nav-account" href="#login">Login / Register</a>
             </div>
         </nav>
     </header>
-
     <main>
         <section class="hero" id="home">
             <div class="hero-overlay"></div>
@@ -37,7 +40,6 @@
                 <a class="btn btn-gold" href="#hotels">Explore Hotels <span>→</span></a>
             </div>
         </section>
-
         <section class="section soft" id="hotels">
             <div class="container">
                 <div class="section-title">
@@ -45,7 +47,6 @@
                     <h2>Discover Our <span>Hotels</span></h2>
                     <p>Find comfortable stays at beautiful destinations.</p>
                 </div>
-
                 <div class="hotel-filters">
                     <input type="search" id="hotelSearch" placeholder="Search hotel or city..." aria-label="Search hotels by name or city">
                     <select id="sortHotels" aria-label="Sort hotels by price">
@@ -54,13 +55,11 @@
                         <option value="high">Price: High to Low</option>
                     </select>
                 </div>
-
                 <p id="hotelMessage" class="hotel-message" aria-live="polite">8 hotels found.</p>
                 <div class="hotel-grid" id="hotelGrid"></div>
                 <div id="noResults" class="hotel-no-results" hidden>No hotels found. Try another hotel name or city.</div>
             </div>
         </section>
-
         <section class="details-page" id="hotelDetails">
             <div class="container">
                 <div class="breadcrumb">
@@ -68,7 +67,6 @@
                     <a href="#hotels">Hotels</a><span>/</span>
                     <span>Hotel Details</span>
                 </div>
-
                 <section class="hotel-heading">
                     <div>
                         <span class="tag">PREMIUM STAY</span>
@@ -86,7 +84,6 @@
                         <small>per night</small>
                     </div>
                 </section>
-
                 <section class="gallery" id="gallery">
                     <div class="main-image">
                         <img id="mainImage" alt="Hotel main view">
@@ -97,25 +94,21 @@
                         <img id="sideImage3" alt="Hotel room">
                     </div>
                 </section>
-
                 <section class="details-layout">
                     <div class="hotel-content">
                         <section class="content-card">
                             <h2>About This Hotel</h2>
                             <p id="hotelDescription"></p>
                         </section>
-
                         <section class="content-card" id="facilitiesCard">
                             <h2>Hotel Facilities</h2>
                             <div class="facilities" id="facilities"></div>
                         </section>
-
                         <section class="content-card" id="roomsCard">
                             <h2>Choose Your Room</h2>
                             <p class="section-subtitle">Select a room that suits your comfort and budget.</p>
                             <div id="roomContainer" class="room-container"></div>
                         </section>
-
                         <section class="content-card expenditure-card" id="expenditureCalculator" hidden>
                             <div class="expenditure-heading">
                                 <div>
@@ -124,7 +117,6 @@
                                     <p class="section-subtitle">Review your estimated expenses before booking.</p>
                                 </div>
                             </div>
-
                             <div class="expense-selection">
                                 <div class="input-group">
                                     <label for="guestCount">Number of Guests</label>
@@ -135,7 +127,6 @@
                                     <input type="number" id="nightCount" min="1" max="30" step="1" value="1" required>
                                 </div>
                             </div>
-
                             <div class="expense-room-summary">
                                 <div>
                                     <span>Selected Hotel</span>
@@ -154,11 +145,9 @@
                                     <strong id="requiredRooms">1</strong>
                                 </div>
                             </div>
-
                             <p class="expense-note">
                                 Estimate assumptions: up to 2 guests per room. Food and service rates are sample values for this frontend demonstration; actual hotel charges may differ.
                             </p>
-
                             <div class="expense-breakdown">
                                 <h3>Expense Breakdown</h3>
                                 <div class="expense-line">
@@ -182,12 +171,10 @@
                                     <strong id="grandTotal">-</strong>
                                 </div>
                             </div>
-
                             <button id="expenseBookNow" class="book-btn expense-book-btn" type="button">Book Now →</button>
                             <p id="expenseBookingMessage" class="message" role="status" aria-live="polite"></p>
                         </section>
                     </div>
-
                     <aside class="booking-sidebar">
                         <div class="booking-card">
                             <span class="availability">● Available for booking</span>
@@ -205,7 +192,6 @@
                         </div>
                     </aside>
                 </section>
-
                 <section class="content-card information">
                     <h2>Important Information</h2>
                     <div class="info-grid">
@@ -216,7 +202,60 @@
                 </section>
             </div>
         </section>
-
+        <section class="auth-page" id="login">
+            <div class="auth-box" id="authBox">
+                <div class="form-container sign-up-container">
+                    <form id="signupForm">
+                        <h1>Create Account</h1>
+                        <p class="sub">Begin your journey with us</p>
+                        <input type="text" placeholder="Full Name" id="name" required>
+                        <input type="email" placeholder="Email Address" id="signupEmail" required>
+                        <input type="tel" placeholder="Phone Number" id="phone" required>
+                        <input type="password" placeholder="Password" id="signupPassword" required>
+                        <input type="password" placeholder="Confirm Password" id="confirmPassword" required>
+                        <button type="submit">SIGN UP</button>
+                        <p class="switch-text">
+                            Already have an account?
+                            <a href="#login" id="loginLink">Sign In</a>
+                        </p>
+                    </form>
+                </div>
+                <div class="form-container sign-in-container">
+                    <form id="loginForm">
+                        <h1>Welcome Back</h1>
+                        <p class="sub">Sign in to continue your journey</p>
+                        <input type="email" placeholder="Email Address" required>
+                        <input type="password" placeholder="Password" required>
+                        <div class="options">
+                            <label>
+                                <input type="checkbox">
+                                Remember me
+                            </label>
+                            <a href="#login">Forgot password?</a>
+                        </div>
+                        <button type="submit">LOGIN</button>
+                        <p class="switch-text">
+                            Don't have an account?
+                            <a href="#login" id="signupLink">Sign Up</a>
+                        </p>
+                    </form>
+                </div>
+                <div class="overlay-container">
+                    <div class="overlay">
+                        <div class="overlay-panel overlay-left">
+                            <h1>Welcome Back!</h1>
+                            <p>Your next getaway is just a few clicks away. Sign in and discover your perfect stay.</p>
+                            <button class="ghost" id="signInButton" type="button">SIGN IN</button>
+                        </div>
+                        <div class="overlay-panel overlay-right">
+                            <h1>Discover Your Stay</h1>
+                            <p>Explore beautiful destinations, find exceptional stays and make unforgettable memories.</p>
+                            <button class="ghost" id="signUpButton" type="button">CREATE ACCOUNT</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
         <section class="section soft" id="about">
             <div class="container">
                 <div class="section-title">
@@ -239,7 +278,6 @@
                 </div>
             </div>
         </section>
-
         <section class="section" id="contact">
             <div class="container">
                 <div class="section-title">
@@ -264,7 +302,6 @@
                             <div><h4>Support</h4><p>We welcome your questions and feedback.</p></div>
                         </div>
                     </div>
-
                     <form class="form-card contact-form" id="contactForm">
                         <h3>Send Us a Message</h3>
                         <div class="input-group">
@@ -285,8 +322,102 @@
                 </div>
             </div>
         </section>
-    </main>
+        <!-- USER PROFILE SECTION -->
+<section class="section soft" id="profileSection">
+    <div class="container">
 
+        <div class="section-title">
+            <p class="eyebrow dark">MY ACCOUNT</p>
+            <h2>User <span>Profile</span></h2>
+            <p>Manage your personal information.</p>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-heading">
+                <div class="profile-avatar" id="profileAvatar">U</div>
+                <div>
+                    <h3 id="profileDisplayName">Your Profile</h3>
+                    <p>StayEase Member</p>
+                </div>
+            </div>
+
+            <form id="profileForm">
+
+                <div class="profile-fields">
+                    <div class="input-group">
+                        <label for="profileName">Full Name</label>
+                        <input type="text" id="profileName"
+                            placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="profileEmail">Email Address</label>
+                        <input type="email" id="profileEmail"
+                            placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="profilePhone">Phone Number</label>
+                        <input type="tel" id="profilePhone"
+                            placeholder="Enter your phone number">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="profileCity">City</label>
+                        <input type="text" id="profileCity"
+                            placeholder="Enter your city">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-gold">
+                    Save Profile →
+                </button>
+
+                <p id="profileMessage" class="message"></p>
+
+            </form>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- BOOKING HISTORY SECTION -->
+<section class="section" id="bookingHistorySection">
+
+    <div class="container">
+
+        <div class="section-title">
+            <p class="eyebrow dark">MY BOOKINGS</p>
+            <h2>Booking <span>History</span></h2>
+            <p>View your previously saved booking estimates.</p>
+        </div>
+
+        <div class="history-summary">
+            <div>
+                <span>Total Saved Estimates</span>
+                <h2 id="historyCount">0</h2>
+            </div>
+
+            <div>
+                <span>Latest Activity</span>
+                <h2 id="latestBooking">No Activity</h2>
+            </div>
+        </div>
+
+        <div id="bookingHistoryList" class="booking-history-list">
+
+            <div class="empty-history">
+                <h3>No Booking History Yet</h3>
+                <p>Your saved booking estimates will appear here.</p>
+                <a href="#hotels" class="btn btn-gold">
+                    Explore Hotels →
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+    </main>
     <footer class="footer">
         <div class="container footer-content">
             <a class="logo" href="#home">Stay<span>Ease.</span></a>
